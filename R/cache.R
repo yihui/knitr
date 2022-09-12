@@ -104,7 +104,8 @@ new_cache = function() {
   cache_exists = function(hash, lazy = TRUE) {
     if (!is.character(hash)) return(FALSE)
     path = cache_path(hash)
-    if (!lazy) return(file.exists(paste(path, 'RData', sep = '.')))
+    if (!file.exists(paste(path, 'RData', sep = '.'))) return(FALSE)
+    if (!lazy) return(TRUE)
 
     # the lazy-load index file is <hash>.0.rds; for backward compatibility, also
     # allow the .rdb/.rdx files from the former (base R) implementation
