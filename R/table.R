@@ -225,7 +225,11 @@ kable = function(
     if (is.matrix(x)) {
       if (is.table(x) && length(dim(x)) == 2) class(x) = 'matrix'
       x = format_matrix(x, format.args, na)
-    } else x[, is_num] = format_args(x[, is_num], format.args, na)
+    } else for (j in which(is_num)) {
+      # format columns one by one, so format() methods of data frame subclasses
+      # (e.g., returned by as.data.frame() methods) cannot merge columns
+      x[, j] = format_args(x[, j], format.args, na)
+    }
   }
   if (is.na(row.names)) row.names = has_rownames(x)
   if (!is.null(align)) align = rep(align, length.out = m)

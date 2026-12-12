@@ -723,3 +723,22 @@ b
 c    e  
 ---  ---
 ```
+
+kable() formats numeric columns one by one, so the `format()` method of a data frame subclass returned by `as.data.frame()` is not used (easystats/report#190).
+
+```{r}
+registerS3method('as.data.frame', 'kable_test', function(x, ...) structure(
+  data.frame(a = c(1.5, 2), b = c('x', 'y'), c = c(3, 4.25)),
+  class = c('kable_test_df', 'data.frame')
+))
+registerS3method('format', 'kable_test_df', function(x, ...) data.frame(merged = 'wrong'))
+kable(structure('test', class = 'kable_test'), format = 'pipe')
+```
+```
+
+
+|   a|b  |    c|
+|---:|:--|----:|
+| 1.5|x  | 3.00|
+| 2.0|y  | 4.25|
+```
