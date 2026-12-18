@@ -53,7 +53,7 @@ call_block = function(block) {
   if (opts_knit$get('progress')) print_block(block)
 
   if (!isFALSE(params$ref.chunk))
-    params[['code']] = parse_chunk(params[['code']]) # parse sub-chunk references
+    params[['code']] = parse_chunk(params[['code']], parents = label)
 
   params0 = params  # remember options before opts_hooks so we can detect changes
   params = run_opts_hooks(params)
@@ -768,7 +768,8 @@ tangle_block = function(x) {
   # drop chunks of any other language, so the script is directly runnable
   if (!is.null(lang <- .knitEnv$tangle.lang)) {
     if (tolower(params$engine) != lang) return('')
-    return(label_code_lang(parse_chunk(knit_code$get(label)), x, tangle_lang_comment(lang)))
+    code = parse_chunk(knit_code$get(label), parents = label)
+    return(label_code_lang(code, x, tangle_lang_comment(lang)))
   }
   if (params$engine != 'R') return(
     one_string(comment_out(knit_code$get(label), params$comment, newline = FALSE))
@@ -781,7 +782,7 @@ tangle_block = function(x) {
   if (!isFALSE(ev) && length(code) && any(grepl('read_chunk', code))) {
     eval_read_chunk(code)
   }
-  code = parse_chunk(code)
+  code = parse_chunk(code, parents = label)
   code = tangle_mask(code, ev, x$params$error, x$params$comment)
   if (opts_knit$get('documentation') == 0L) return(one_string(code))
   # e.g. when documentation 1 or 2 with purl()

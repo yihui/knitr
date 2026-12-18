@@ -494,7 +494,7 @@ strip_white = function(x, test_strip = is_blank) {
 }
 
 # (recursively) parse chunk references inside a chunk
-parse_chunk = function(x, rc = knit_patterns$get('ref.chunk')) {
+parse_chunk = function(x, rc = knit_patterns$get('ref.chunk'), parents = character()) {
   if (length(x) == 0L) return(x)
   x = c(x)  # drop attributes of code (e.g. chunk_opts)
   if (!group_pattern(rc)) return(x)
@@ -505,25 +505,25 @@ parse_chunk = function(x, rc = knit_patterns$get('ref.chunk')) {
   # bring in multi-line chunks and their indentation is preserved
   if (length(idx <- grep(rc, x))) {
     labels = sub(rc, '\\1', x[idx])
-    i = labels %in% names(code)
-    idx = idx[i]; block = code[labels[i]]
+    i = labels %in% names(code) & !labels %in% parents
+    idx = idx[i]; labels = labels[i]; block = code[labels]
     indent = gsub('^(\\s*).*', '\\1', x[idx])
     block = mapply(indent_block, block, indent, SIMPLIFY = FALSE, USE.NAMES = FALSE)
     x = as.list(x)
-    x[idx] = lapply(block, function(z) parse_chunk(z, rc))
+    x[idx] = Map(function(z, label) parse_chunk(z, rc, c(parents, label)), block, labels)
     x = unlist(x, use.names = FALSE)
   }
 
   # then expand references embedded in a line together with other code, e.g.
   # `mtcars %>% <<foo>>` (#2034); a multi-line chunk is spliced into the line
-  unlist(lapply(x, fill_inline_ref, rc = rc, code = code), use.names = FALSE)
+  unlist(lapply(x, fill_inline_ref, rc = rc, code = code, parents = parents), use.names = FALSE)
 }
 
 # expand chunk references `<<label>>` that appear in a line together with other
 # code (references occupying a whole line are handled separately in
 # parse_chunk()); returns a character vector that may be longer than one line
 # when a referenced chunk spans multiple lines
-fill_inline_ref = function(x, rc, code) {
+fill_inline_ref = function(x, rc, code, parents) {
   loc = gregexpr('<<[^<>\n]+>>', x)[[1]]
   if (loc[1L] == -1L) return(x)
   len = attr(loc, 'match.length')
@@ -532,9 +532,12 @@ fill_inline_ref = function(x, rc, code) {
   for (k in seq_along(loc)) {
     s = loc[k]; e = s + len[k] - 1L
     if (s > pos) pieces = c(pieces, list(substr(x, pos, s - 1L)))
-    z = code[[substr(x, s + 2L, e - 2L)]]  # chunk code for this label (or NULL)
-    # keep an unknown reference verbatim; recursively expand a known one
-    pieces = c(pieces, list(if (length(z) == 0L) substr(x, s, e) else parse_chunk(z, rc)))
+    label = substr(x, s + 2L, e - 2L)
+    z = code[[label]]  # chunk code for this label (or NULL)
+    # keep unknown or circular references verbatim
+    pieces = c(pieces, list(if (length(z) == 0L || label %in% parents) {
+      substr(x, s, e)
+    } else parse_chunk(z, rc, c(parents, label))))
     pos = e + 1L
   }
   if (pos <= nchar(x)) pieces = c(pieces, list(substr(x, pos, nchar(x))))

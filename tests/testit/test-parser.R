@@ -143,6 +143,29 @@ assert('parse_chunk() splices multi-line chunks embedded in a line', {
 
 knit_code$restore()
 
+assert('knitting and tangling leave circular chunk references unexpanded', {
+  comment = '# The function <<collect>> loads files'
+  self = c(
+    '```{r collect, eval=FALSE, comment=""}',
+    comment, 'collect = function() NULL', '```'
+  )
+  (has_match(knit(text = self, quiet = TRUE), I(comment)))
+  (has_match(purl(text = self, quiet = TRUE), I(comment)))
+
+  indirect = c(
+    '```{r first, eval=FALSE}', '# <<second>>', '```',
+    '```{r second, eval=FALSE}', '# <<first>>', '```'
+  )
+  knitted = knit(text = indirect, quiet = TRUE)
+  tangled = purl(text = indirect, quiet = TRUE)
+  (has_match(knitted, '# # <<first>>.*# # <<second>>'))
+  (has_match(tangled, '# # <<first>>.*# # <<second>>'))
+
+  whole = c('```{r self, eval=FALSE}', '<<self>>', '```')
+  (has_match(knit(text = whole, quiet = TRUE), I('<<self>>')))
+  (has_match(purl(text = whole, quiet = TRUE), I('<<self>>')))
+})
+
 # duplication of labels
 
 knit_code$restore(list(a = '1+1'))
