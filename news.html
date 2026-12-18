@@ -652,6 +652,9 @@ registerS3method(
 <h3 id="sec:bug-fixes_1" class="unnumbered">BUG FIXES</h3>
 <ul>
 <li>
+<p><code>kable()</code> now formats the numeric columns of a data frame one at a time. Previously, it called <code>format()</code> on all numeric columns at once, which dispatched to the <code>format()</code> method of a data frame subclass if <code>as.data.frame()</code> returned one (e.g., for objects from <code>report::report()</code>). Such methods can merge or reorder columns, so formatted values appeared under the wrong headers (thanks, <a href="https://github.com/M-Colley">@M-Colley</a>, <a href="https://github.com/easystats/report/issues/190">easystats/report#190</a>).</p>
+</li>
+<li>
 <p>A <code>sql</code> chunk that contains no <code>?</code>-style interpolation variable is no longer passed to <code>DBI::sqlParseVariables()</code> / <code>DBI::sqlInterpolate()</code>. Those functions re-lex the SQL and could raise a spurious <code>Unterminated literal</code> error on valid queries that they cannot fully parse, such as Postgres dollar-quoted string constants (e.g. <code>SELECT $$Dianne's horse$$;</code>). Interpolation of <code>?</code>-variables is unaffected (thanks, <a href="https://github.com/ZhangAngus">@ZhangAngus</a>, <a href="https://github.com/rstudio/rmarkdown/issues/2342">rstudio/rmarkdown#2342</a>).</p>
 </li>
 <li>
