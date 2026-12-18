@@ -214,17 +214,6 @@ block_exec = function(options) {
   if (options$include) output else ''
 }
 
-# resolve the chunk option `compute` to a compute profile: FALSE means the
-# chunk is not routed and evaluates in the host session; NULL means the
-# backend's default profile (`compute: true`); otherwise the profile name
-compute_profile = function(opt) {
-  if (is.null(opt) || isFALSE(opt)) return(FALSE)
-  if (isTRUE(opt)) return(NULL)
-  if (is.character(opt) && length(opt) == 1 && nzchar(opt)) return(opt)
-  warning("ignoring invalid 'compute' chunk option; expected TRUE or a profile name")
-  FALSE
-}
-
 #' Engine for R
 #'
 #' This function handles the execution of R code blocks (when the chunk option
@@ -322,7 +311,7 @@ eng_r = function(options) {
     # can be traced in remote/batch contexts where the output is not visible yet
     log_echo = isTRUE(options$log.echo)
   )
-  profile = compute_profile(options$compute)
+  compute = options$compute
   cache.exists = cache$exists(options$hash, options$cache.lazy)
   # the local path below calls the hook variable, so a user-customized
   # `evaluate` hook stays live locally
@@ -335,7 +324,7 @@ eng_r = function(options) {
     as.source(code)
   } else if (cache.exists && isFALSE(options$cache.rebuild)) {
     cache$output(options$hash, 'list')
-  } else if (isFALSE(profile)) in_input_dir(
+  } else if (is.null(compute)) in_input_dir(
     do.call(evaluate, c(list(
       code, envir = env, new_device = FALSE,
       output_handler = knit_handlers(options$render, options)
@@ -348,7 +337,7 @@ eng_r = function(options) {
       "the 'compute' chunk option requires a registered executor; set one with ",
       "options(compute.executor = ...), for example an executor provided by mirai"
     )
-    out = ex(eng_r_remote, list(code = code, ev_args = ev_args, options = options), profile)
+    out = ex(eng_r_remote, code, ev_args, options, profile = compute)
     # alt text was collected on the worker and is merged into options$fig.alt below
     .knitEnv$fig.alt = out$fig.alt
     out$res

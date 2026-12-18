@@ -5,14 +5,15 @@ knit_md = function(text, ...) knit(text = text, quiet = TRUE, ...)
 # a mock executor that records its arguments, then delegates to do.call()
 new_recorder = function() {
   calls = list()
-  ex = function(fun, args, profile) {
+  ex = function(fun, ..., profile) {
+    args = list(...)
     calls[[length(calls) + 1L]] <<- list(fun = fun, args = args, profile = profile)
-    do.call(fun, args)
+    fun(...)
   }
   list(ex = ex, calls = function() calls)
 }
 
-assert('compute: true forwards profile = NULL; compute: gpu forwards the profile name', {
+assert('compute: true forwards TRUE; compute: gpu forwards the profile name', {
   rec = new_recorder()
   options(compute.executor = rec$ex)
   knit_md(c("```{r}", "#| compute: true", "1 + 1", "```"))
@@ -21,10 +22,12 @@ assert('compute: true forwards profile = NULL; compute: gpu forwards the profile
   calls = rec$calls()
   (length(calls) == 2L)
   (identical(calls[[1L]]$fun, eng_r_remote))
-  (is.null(calls[[1L]]$profile))
+  (isTRUE(calls[[1L]]$profile))
   (calls[[2L]]$profile == 'gpu')
-  # the worker half receives the code, the evaluate() arguments, and the options
-  (identical(names(calls[[1L]]$args), c('code', 'ev_args', 'options')))
+  # the worker half receives the code, evaluate() arguments, and options in order
+  (is.null(names(calls[[1L]]$args)))
+  (length(calls[[1L]]$args) == 3L)
+  (identical(calls[[1L]]$args[[1L]], '1 + 1'))
 })
 
 assert('untagged chunks do not reach the executor', {
@@ -38,7 +41,7 @@ assert('untagged chunks do not reach the executor', {
 
 assert('custom knit_print works through a routed chunk', {
   assign('knit_print.kn_test', function(x, ...) paste0('KN-TEST: ', x), envir = globalenv())
-  options(compute.executor = function(fun, args, profile) do.call(fun, args))
+  options(compute.executor = function(fun, ..., profile) fun(...))
   out = knit_md(c("```{r}", "#| compute: true", 'structure("hello", class = "kn_test")', "```"))
   options(compute.executor = NULL)
   rm('knit_print.kn_test', envir = globalenv())
@@ -52,8 +55,8 @@ assert('log_echo is forwarded in ev_args for a routed log.echo chunk', {
   knit_md(c("```{r}", "#| compute: true", "1 + 1", "```"))
   options(compute.executor = NULL)
   calls = rec$calls()
-  (calls[[1L]]$args$ev_args$log_echo == TRUE)
-  (calls[[2L]]$args$ev_args$log_echo == FALSE)
+  (calls[[1L]]$args[[2L]]$log_echo == TRUE)
+  (calls[[2L]]$args[[2L]]$log_echo == FALSE)
 })
 
 assert('cache = TRUE still applies to routed chunks', {
@@ -71,21 +74,16 @@ assert('cache = TRUE still applies to routed chunks', {
   (length(rec$calls()) == 1L)
 })
 
-assert('an invalid compute value warns and evaluates locally', {
+assert('non-NULL compute values reach the executor unchanged', {
   rec = new_recorder()
   options(compute.executor = rec$ex)
-  w = NULL
-  out = withCallingHandlers(
-    knit_md(c("```{r}", "#| compute: 123", "1 + 1", "```")),
-    warning = function(x) {
-      w <<- conditionMessage(x)
-      invokeRestart('muffleWarning')
-    }
-  )
+  knit_md(c("```{r}", "#| compute: false", "1 + 1", "```"))
+  knit_md(c("```{r}", "#| compute: 123", "1 + 1", "```"))
   options(compute.executor = NULL)
-  (grepl("invalid 'compute' chunk option", w, fixed = TRUE))
-  (length(rec$calls()) == 0L)
-  (grepl('2', out))
+  calls = rec$calls()
+  (length(calls) == 2L)
+  (identical(calls[[1L]]$profile, FALSE))
+  (identical(calls[[2L]]$profile, 123L))
 })
 
 assert('a tagged chunk with no registered executor errors informatively', {
@@ -96,7 +94,7 @@ assert('a tagged chunk with no registered executor errors informatively', {
 })
 
 if (loadable('ggplot2')) assert('automatic fig.alt survives a routed chunk', {
-  options(compute.executor = function(fun, args, profile) do.call(fun, args))
+  options(compute.executor = function(fun, ..., profile) fun(...))
   out = knit_md(c(
     "```{r}", "#| compute: true", "#| fig.path: 'kn-test-fig/'", "#| label: altfig",
     "library(ggplot2)",
@@ -109,7 +107,7 @@ if (loadable('ggplot2')) assert('automatic fig.alt survives a routed chunk', {
 })
 
 assert('the worker records plots on a device sized to fig.dim', {
-  options(compute.executor = function(fun, args, profile) do.call(fun, args))
+  options(compute.executor = function(fun, ..., profile) fun(...))
   out = knit_md(c(
     "```{r}", "#| compute: true", "#| fig.dim: [4, 3]",
     "cat(par('din'))", "```"
@@ -125,8 +123,9 @@ if (requireNamespace('mirai', quietly = TRUE)) {
 
   # a mirai-backed executor. Per the executor contract it raises on error
   # rather than returning error-classed objects
-  ex = function(fun, args, profile) {
-    res = mirai::mirai(do.call(fun, args), .args = list(fun = fun, args = args), .compute = profile)[]
+  ex = function(fun, ..., profile) {
+    compute = if (isTRUE(profile)) NULL else profile
+    res = mirai::mirai(fun(...), .args = environment(), .compute = compute)[]
     if (mirai::is_mirai_error(res)) stop(res)
     res
   }
