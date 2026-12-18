@@ -93,6 +93,8 @@
 
 ## BUG FIXES
 
+- `kable()` now formats the numeric columns of a data frame one at a time. Previously, it called `format()` on all numeric columns at once, which dispatched to the `format()` method of a data frame subclass if `as.data.frame()` returned one (e.g., for objects from `report::report()`). Such methods can merge or reorder columns, so formatted values appeared under the wrong headers (thanks, @M-Colley, easystats/report#190).
+
 - A `sql` chunk that contains no `?`-style interpolation variable is no longer passed to `DBI::sqlParseVariables()` / `DBI::sqlInterpolate()`. Those functions re-lex the SQL and could raise a spurious `Unterminated literal` error on valid queries that they cannot fully parse, such as Postgres dollar-quoted string constants (e.g. `SELECT $$Dianne's horse$$;`). Interpolation of `?`-variables is unaffected (thanks, @ZhangAngus, rstudio/rmarkdown#2342).
 
 - A `verbatim` (or `embed`) chunk now ignores a global `echo = FALSE` and always shows its content, since displaying the content verbatim is the whole point of these chunks (a global `echo = FALSE` is common, e.g., it is the default of Quarto's `revealjs` format). An `echo` option set on the chunk itself is still honored, so `echo = FALSE` on a specific `verbatim` chunk continues to hide it (thanks, @cderv, #2239).
