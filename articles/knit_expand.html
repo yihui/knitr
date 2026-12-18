@@ -43,7 +43,7 @@ knit_expand(text = 'The value of pi is {{pi}}.')
 </code></pre>
 <pre><code class="language-r">knit_expand(text = 'The value of a is {{a}}, so a + 1 is {{a+1}}.', a = rnorm(1))
 </code></pre>
-<pre><code>#&gt; [1] &quot;The value of a is -0.995093857065586, so a + 1 is 0.00490614293441372.&quot;
+<pre><code>#&gt; [1] &quot;The value of a is 0.595121688747238, so a + 1 is 1.59512168874724.&quot;
 </code></pre>
 <pre><code class="language-r">knit_expand(text = 'The area of a circle with radius {{r}} is {{pi*r^2}}', r = 5)
 </code></pre>
@@ -67,7 +67,7 @@ knit_expand(text = 'The value of pi is {{pi}}.')
 <p>Arbitrary R code:</p>
 <pre><code class="language-r">knit_expand(text = 'you cannot see the value of x {{x=rnorm(1)}}but it is indeed created: x = {{x}}')
 </code></pre>
-<pre><code>#&gt; [1] &quot;you cannot see the value of x but it is indeed created: x = 0.0910228875157156&quot;
+<pre><code>#&gt; [1] &quot;you cannot see the value of x but it is indeed created: x = 0.734412948661287&quot;
 </code></pre>
 <pre><code class="language-r">res = knit_expand(text = c(' x | x^2', '{{x=1:5;paste(sprintf(&quot;%2d | %3d&quot;, x, x^2), collapse = &quot;\n&quot;)}}'))
 cat(res)
