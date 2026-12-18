@@ -138,11 +138,10 @@ set_code = function(label, code) {
 
 # the raw per-chunk (local) options as written in the chunk header (or the `#|`
 # lines), i.e. before merging with the global options; these are stashed on the
-# code object in knit_code by the parser. `x` is a chunk label or a code object;
-# with `name`, return that single option (NULL if unset), otherwise the whole list
-local_chunk_opts = function(x, name) {
-  if (is.character(x)) x = knit_code$get(x)
-  opts = attr(x, 'chunk_opts')
+# code object in knit_code by the parser. With `name`, return that single option
+# (NULL if unset), otherwise the whole list.
+local_chunk_opts = function(label, name) {
+  opts = attr(knit_code$get(label), 'chunk_opts')
   if (missing(name)) opts else opts[[name]]
 }
 

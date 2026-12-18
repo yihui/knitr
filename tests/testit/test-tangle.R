@@ -163,6 +163,21 @@ assert('hook_purl() keeps `#|` cell options in the tangled script (#2414)', {
   ('#| eval: false' %in% out); ('#| fig.width: 8' %in% out)
 })
 
+assert('hook_purl() respects local comment and error options', {
+  hooks = knit_hooks$get('purl'); knit_hooks$set(purl = hook_purl)
+  input = tempfile(fileext = '.Rmd'); script = with_ext(input, 'R')
+  on.exit({
+    knit_hooks$set(purl = hooks); unlink(c(input, script, with_ext(input, 'md')))
+  }, add = TRUE)
+  write_utf8(c(
+    '```{r, eval=FALSE, comment=""}', 'x = 1', '```',
+    '```{r, error=TRUE, comment="#"}', 'x = 2', '```'
+  ), input)
+  knit(input, output = with_ext(input, 'md'), quiet = TRUE)
+  out = read_utf8(script)
+  (c('x = 1', '# x = 2', 'try({', '})') %in% out)
+})
+
 # option hooks are now applied during tangling, so a hook can decide which chunks
 # to keep in the tangled script based on other options such as the label (#1903)
 assert('purl() runs option hooks so a label hook can set purl', {

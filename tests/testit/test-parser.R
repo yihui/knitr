@@ -94,6 +94,20 @@ assert('read_chunk() still parses .R scripts with @knitr markers (#2041)', {
 
 knit_code$restore()
 
+assert('all_labels() filters by local chunk options', {
+  env = new.env()
+  knit(text = c(
+    '```{r setup, exercise.setup="data"}', 'x = 1', '```',
+    '```{r exercise, exercise=TRUE}', 'x + 1', '```',
+    '```{r check}',
+    'exercises = knitr::all_labels(exercise == TRUE)',
+    'setups = knitr::all_labels(exercise.setup == "data")',
+    '```'
+  ), envir = env, quiet = TRUE)
+  (env$exercises %==% 'exercise')
+  (env$setups %==% 'setup')
+})
+
 # chunk references with <<>> --------------------------------------------------
 
 knit_code$restore(list(
