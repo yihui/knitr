@@ -837,9 +837,11 @@ reset_fig_alt = function() .knitEnv$fig.alt = NULL
 # Only recognized plots occupy a slot; one without alt text gets an NA
 # placeholder to keep fig.alt aligned with plots.
 record_fig_alt = function(x) {
-  alt = if (inherits(x, 'ggplot')) {
-    getNamespace('ggplot2')$get_alt_text(x)  # ggplot2 must be loaded if x is a ggplot
-  } else return()
+  if (!inherits(x, 'ggplot')) return()
+  get_alt = getNamespace('ggplot2')$get_alt_text
+  alt = if (inherits(get_alt, 'S7_generic') && !inherits(x, 'ggplot2::ggplot')) {
+    x$labels[['alt']]
+  } else get_alt(x)
   if (length(alt) != 1 || is.na(alt) || !nzchar(alt)) alt = NA_character_  # '' means unset
   .knitEnv$fig.alt = c(.knitEnv$fig.alt, alt)
 }
