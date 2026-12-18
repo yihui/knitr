@@ -226,8 +226,8 @@ kable = function(
       if (is.table(x) && length(dim(x)) == 2) class(x) = 'matrix'
       x = format_matrix(x, format.args, na)
     } else for (j in which(is_num)) {
-      # format columns one by one, so format() methods of data frame subclasses
-      # (e.g., returned by as.data.frame() methods) cannot merge columns
+      # format columns as vectors; format() on a data-frame subclass may restructure
+      # the table
       x[, j] = format_args(x[, j], format.args, na)
     }
   }
