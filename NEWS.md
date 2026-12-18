@@ -89,6 +89,8 @@
 
 - Added a function `quarto_profile()` to get the active Quarto [profile(s)](https://quarto.org/docs/projects/profiles.html) from the environment variable `QUARTO_PROFILE`, or to test whether a given profile is active. This makes conditional chunk output easier, e.g., `eval = knitr::quarto_profile('production')` (thanks, @cderv, #2216).
 
+- Added support for a `compute` chunk option to route chunk evaluation to a registered executor, e.g., in another R process, or on another machine. See https://yihui.org/knitr/options/ for documentation (thanks, @shikokuchuo, #2527).
+
 ## BUG FIXES
 
 - A `sql` chunk that contains no `?`-style interpolation variable is no longer passed to `DBI::sqlParseVariables()` / `DBI::sqlInterpolate()`. Those functions re-lex the SQL and could raise a spurious `Unterminated literal` error on valid queries that they cannot fully parse, such as Postgres dollar-quoted string constants (e.g. `SELECT $$Dianne's horse$$;`). Interpolation of `?`-variables is unaffected (thanks, @ZhangAngus, rstudio/rmarkdown#2342).

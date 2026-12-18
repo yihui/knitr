@@ -102,6 +102,8 @@ opts_chunk = new_defaults(list(
 
   render = NULL,
 
+  compute = NULL,
+
   ref.label = NULL, child = NULL, engine = 'R', split = FALSE, include = TRUE, purl = TRUE
 
 ))
