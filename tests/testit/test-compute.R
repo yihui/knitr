@@ -2,7 +2,7 @@ library(testit)
 
 knit_md = function(text, ...) knit(text = text, quiet = TRUE, ...)
 
-# a mock executor that records its arguments, then delegates to do.call()
+# a mock executor that records its arguments and calls the worker positionally
 new_recorder = function() {
   calls = list()
   ex = function(fun, ..., profile) {
@@ -20,13 +20,13 @@ assert('compute: true forwards TRUE; compute: gpu forwards the profile name', {
   knit_md(c("```{r}", "#| compute: gpu", "1 + 1", "```"))
   options(compute.executor = NULL)
   calls = rec$calls()
-  (length(calls) == 2L)
+  (length(calls) %==% 2L)
   (identical(calls[[1L]]$fun, eng_r_remote))
   (isTRUE(calls[[1L]]$profile))
-  (calls[[2L]]$profile == 'gpu')
-  # the worker half receives the code, evaluate() arguments, and options in order
+  (calls[[2L]]$profile %==% 'gpu')
+  # the worker half receives code, evaluate() arguments, and options in order
   (is.null(names(calls[[1L]]$args)))
-  (length(calls[[1L]]$args) == 3L)
+  (length(calls[[1L]]$args) %==% 3L)
   (identical(calls[[1L]]$args[[1L]], '1 + 1'))
 })
 
@@ -35,8 +35,8 @@ assert('untagged chunks do not reach the executor', {
   options(compute.executor = rec$ex)
   out = knit_md(c("```{r}", "1 + 1", "```"))
   options(compute.executor = NULL)
-  (length(rec$calls()) == 0L)
-  (grepl('2', out))
+  (length(rec$calls()) %==% 0L)
+  (has_match(out, I('## [1] 2')))
 })
 
 assert('custom knit_print works through a routed chunk', {
@@ -45,7 +45,7 @@ assert('custom knit_print works through a routed chunk', {
   out = knit_md(c("```{r}", "#| compute: true", 'structure("hello", class = "kn_test")', "```"))
   options(compute.executor = NULL)
   rm('knit_print.kn_test', envir = globalenv())
-  (grepl('KN-TEST: hello', out, fixed = TRUE))
+  (has_match(out, I('KN-TEST: hello')))
 })
 
 assert('log_echo is forwarded in ev_args for a routed log.echo chunk', {
@@ -55,8 +55,8 @@ assert('log_echo is forwarded in ev_args for a routed log.echo chunk', {
   knit_md(c("```{r}", "#| compute: true", "1 + 1", "```"))
   options(compute.executor = NULL)
   calls = rec$calls()
-  (calls[[1L]]$args[[2L]]$log_echo == TRUE)
-  (calls[[2L]]$args[[2L]]$log_echo == FALSE)
+  (isTRUE(calls[[1L]]$args[[2L]]$log_echo))
+  (isFALSE(calls[[2L]]$args[[2L]]$log_echo))
 })
 
 assert('cache = TRUE still applies to routed chunks', {
@@ -71,7 +71,7 @@ assert('cache = TRUE still applies to routed chunks', {
   options(compute.executor = NULL)
   unlink('kn-test-cache', recursive = TRUE)
   # on the cache hit the chunk is not re-sent to the worker
-  (length(rec$calls()) == 1L)
+  (length(rec$calls()) %==% 1L)
 })
 
 assert('non-NULL compute values reach the executor unchanged', {
@@ -81,16 +81,16 @@ assert('non-NULL compute values reach the executor unchanged', {
   knit_md(c("```{r}", "#| compute: 123", "1 + 1", "```"))
   options(compute.executor = NULL)
   calls = rec$calls()
-  (length(calls) == 2L)
-  (identical(calls[[1L]]$profile, FALSE))
-  (identical(calls[[2L]]$profile, 123L))
+  (length(calls) %==% 2L)
+  (isFALSE(calls[[1L]]$profile))
+  (calls[[2L]]$profile %==% 123L)
 })
 
 assert('a tagged chunk with no registered executor errors informatively', {
   options(compute.executor = NULL)
   e = tryCatch(knit_md(c("```{r}", "#| compute: true", "1 + 1", "```")), error = identity)
   (inherits(e, 'error'))
-  (grepl('requires a registered executor', e$message, fixed = TRUE))
+  (has_match(e$message, I('requires a registered executor')))
 })
 
 if (loadable('ggplot2')) assert('automatic fig.alt survives a routed chunk', {
@@ -103,18 +103,19 @@ if (loadable('ggplot2')) assert('automatic fig.alt survives a routed chunk', {
   ))
   options(compute.executor = NULL)
   unlink('kn-test-fig', recursive = TRUE)
-  (grepl('alt="my alt text"', out, fixed = TRUE))
+  (has_match(out, I('alt="my alt text"')))
 })
 
 assert('the worker records plots on a device sized to fig.dim', {
   options(compute.executor = function(fun, ..., profile) fun(...))
   out = knit_md(c(
     "```{r}", "#| compute: true", "#| fig.dim: [4, 3]",
-    "cat(par('din'))", "```"
+    "d <- par('din')",
+    "cat(sprintf('DEVICE-DIMENSIONS: %.1f x %.1f', d[1], d[2]))", "```"
   ))
   options(compute.executor = NULL)
   # the recording device matches the chunk's fig.dim rather than a device default
-  (grepl('4 3', out, fixed = TRUE))
+  (has_match(out, I('DEVICE-DIMENSIONS: 4.0 x 3.0')))
 })
 
 # end-to-end contract test against a real mirai backend; sync daemons evaluate
@@ -134,7 +135,7 @@ if (requireNamespace('mirai', quietly = TRUE)) {
 
   assert('a tagged chunk evaluates via the mirai executor', {
     out = knit_md(c("```{r}", "#| compute: true", "1 + 1", "```"))
-    (grepl('2', out))
+    (has_match(out, I('## [1] 2')))
   })
 
   assert('figures from a routed chunk are saved by the host plot hook', {
@@ -149,9 +150,9 @@ if (requireNamespace('mirai', quietly = TRUE)) {
     dims = if (loadable('png')) dim(png::readPNG(files[1L]))[1:2] else c(216L, 288L)
     unlink('kn-test-fig', recursive = TRUE)
     (all(exists))
-    (grepl('multi-1.png', out, fixed = TRUE))
-    (grepl('multi-2.png', out, fixed = TRUE))
-    (dims == c(216L, 288L))
+    (has_match(out, I('multi-1.png')))
+    (has_match(out, I('multi-2.png')))
+    (dims %==% c(216L, 288L))
   })
 
   assert('a routed error: false chunk aborts the render', {
@@ -160,7 +161,7 @@ if (requireNamespace('mirai', quietly = TRUE)) {
       error = identity
     )
     (inherits(e, 'error'))
-    (grepl('boom', e$message, fixed = TRUE))
+    (has_match(e$message, I('boom')))
   })
 
   options(compute.executor = NULL)
