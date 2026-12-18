@@ -90,6 +90,9 @@ engine_output = function(options, code, out, extra = NULL) {
   # attach the (possibly engine-modified) options to the returned output so that
   # block_exec() can pass them on to the 'chunk' hook, keeping it consistent with
   # the 'output' hook (#2333)
+  # TODO: drop the compatibility exception when these packages update tests
+  if (xfun::check_old_package(c('cpp11', 'epoxy', 'sketch'), c('0.5.5', '1.0.1', '1.1.20.3')))
+    with_opts = identity else
   with_opts = function(res) structure(res, chunk_opts = options)
   if (missing(code) && is.list(out)) return(with_opts(unlist(sew(out, options))))
   if (!is.logical(options$echo)) code = code[options$echo]
