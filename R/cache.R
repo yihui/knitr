@@ -34,8 +34,13 @@ new_cache = function() {
     if (!lazy) return()  # everything has been saved; no need to make lazy db
     # random seed is always load()ed
     keys = as.character(setdiff(keys, '.Random.seed'))
+    # TODO: remove this compatibility hack when qwraps2 supports the .rds format
+    if (xfun::check_old_package('qwraps2', '0.6.3')) {
+      getFromNamespace('makeLazyLoadDB', 'tools')(knit_global(), path, variables = keys)
+    } else {
     xfun::lazy_save(keys, path = paste0(path, '.'), method = cache_io, envir = knit_global())
     unlink(paste(path, c('rdb', 'rdx'), sep = '.')) # migrate from former implementation
+    }
   }
 
   save_objects = function(objs, label, path) {
