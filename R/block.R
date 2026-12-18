@@ -323,12 +323,12 @@ eng_r = function(options) {
     as.source(code)
   } else if (cache.exists && isFALSE(options$cache.rebuild)) {
     cache$output(options$hash, 'list')
-  } else if (is.null(compute)) in_input_dir(
-    do.call(evaluate, c(list(
+  } else if (is.null(compute)) in_input_dir(do.call(
+    'evaluate', c(list(
       code, envir = env, new_device = FALSE,
       output_handler = knit_handlers(options$render, options)
-    ), ev_args))
-  ) else {
+    ), ev_args), envir = environment()
+  )) else {
     # routed chunk: delegate evaluation to the registered executor, which calls
     # eng_r_remote() in another process and returns its result bundle
     ex = getOption('compute.executor')
