@@ -139,21 +139,21 @@ if (requireNamespace('mirai', quietly = TRUE)) {
     (has_match(out, I('## [1] 2')))
   })
 
-  assert('figures from a routed chunk are saved by the host plot hook', {
+  if (dev_available('png')) assert('figures from a routed chunk are saved by the host plot hook', {
     out = knit_md(c(
       "```{r}", "#| compute: true", "#| fig.path: 'kn-test-fig/'", "#| label: multi",
       "#| fig.dim: [4, 3]",
       "plot(1:10)", "plot(10:1)", "```"
     ))
     files = file.path('kn-test-fig', c('multi-1.png', 'multi-2.png'))
-    exists = file.exists(files)
+    (file.exists(files))
     # the worker records at fig.dim, so the host replays without rescaling
-    dims = if (loadable('png')) dim(png::readPNG(files[1L]))[1:2] else c(216L, 288L)
+    if (loadable('png')) {
+      (dim(png::readPNG(files[1L]))[1:2] %==% c(216L, 288L))
+    }
     unlink('kn-test-fig', recursive = TRUE)
-    (all(exists))
     (has_match(out, I('multi-1.png')))
     (has_match(out, I('multi-2.png')))
-    (dims %==% c(216L, 288L))
   })
 
   assert('a routed error: false chunk aborts the render', {
