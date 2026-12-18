@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.0.31">
+<title>Read chunks from an external script</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/prism-xcode.min.css">
+<meta name="function-index" content="../function-index.json">
+</head>
+<body>
+<nav class="site-nav"><p><a href="../index.html" class="brand">knitr</a> <small class="version">v1.52.5</small>
+<a href="../articles.html">Articles</a>
+<a href="../manual.html">Manual</a>
+<a href="../news.html">News</a>
+<a href="../playground/">Playground</a>
+<span class="site-tools">
+<a href="https://github.com/yihui/knitr/" title="GitHub repository"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6v-2c-1.7.4-2.1-.6-2.1-.6-.3-.6-.7-.8-.7-.8-.5-.4 0-.4 0-.4.6 0 .9.6.9.6.5.8 1.3.6 1.9.4.1-.4.3-.7.4-.8C4.5 11.8 3 11.3 3 8.8c0-.7.3-1.3.7-1.8-.1-.2-.3-.9.1-1.8 0 0 .6-.2 1.8.7a6 6 0 0 1 4.8 0c1.2-.9 1.8-.7 1.8-.7.4.9.2 1.6.1 1.8.4.5.7 1.1.7 1.8 0 2.5-1.5 3-2.9 3.2.3.2.5.7.5 1.3v2.3A8 8 0 0 0 8 0"/></svg></a>
+</span></p></nav>
+<header class="frontmatter">
+<div class="title"><h1>Read chunks from an external script</h1></div>
+
+
+
+</header>
+<main>
+<article class="">
+<nav id="TOC" class="side side-left">
+<ul>
+<li><a href="#sec:description">Description</a></li>
+<li><a href="#sec:usage">Usage</a></li>
+<li><a href="#sec:arguments">Arguments</a></li>
+<li><a href="#sec:details">Details</a></li>
+<li><a href="#sec:value">Value</a></li>
+<li><a href="#sec:note">Note</a></li>
+<li><a href="#sec:author-s">Author(s)</a></li>
+<li><a href="#sec:references">References</a></li>
+<li><a href="#sec:examples">Examples</a></li>
+</ul>
+</nav>
+<h2 id="sec:description" class="unnumbered">Description</h2>
+<p>Chunks can be put in an external script, and this function reads chunks into
+the current <span class="pkg">knitr</span> session; <code>read_demo()</code> is a convenience function
+to read a demo script from a package.
+</p>
+<h2 id="sec:usage" class="unnumbered">Usage</h2>
+<pre><code class="language-r">read_chunk(
+  path,
+  lines = read_utf8(path),
+  labels = NULL,
+  from = NULL,
+  to = NULL,
+  from.offset = 0L,
+  to.offset = 0L,
+  roxygen_comments = TRUE
+)
+
+read_demo(topic, package = NULL, ...)</code></pre>
+<h2 id="sec:arguments" class="unnumbered">Arguments</h2>
+<table class="desc-table" role = "presentation">
+<tr><td><code>path</code></td>
+<td>
+<p>Path to the R script, or a <span class="pkg">knitr</span> source document such as an
+<code>.Rmd</code> or <code>.Rnw</code> file.</p>
+</td></tr>
+<tr><td><code>lines</code></td>
+<td>
+<p>Character vector of lines of code. By default, this is read from
+<code>path</code>.</p>
+</td></tr>
+<tr><td><code>labels</code></td>
+<td>
+<p>Character vector of chunk labels (default <code>NULL</code>).</p>
+</td></tr>
+<tr><td><code>from</code>, <code>to</code></td>
+<td>
+<p>Numeric vector specifying the starting/ending line numbers of
+code chunks, or a character vector; see Details.</p>
+</td></tr>
+<tr><td><code>from.offset</code>, <code>to.offset</code></td>
+<td>
+<p>Offsets to be added to <code>from</code>/<code>to</code>.</p>
+</td></tr>
+<tr><td><code>roxygen_comments</code></td>
+<td>
+<p>Whether to keep trailing roxygen-style comments from
+code chunks in addition to whitespace.</p>
+</td></tr>
+<tr><td><code>topic</code>, <code>package</code></td>
+<td>
+<p>Name of the demo and the package. See
+<code><a href="https://rdrr.io/cran/utils/man/demo.html">utils::demo()</a></code>.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Arguments passed to <code><a href="read-chunk.html">read_chunk()</a></code>.</p>
+</td></tr>
+</table>
+<h2 id="sec:details" class="unnumbered">Details</h2>
+<p>There are two approaches to read external code into the current session: (1)
+Use a special separator of the from <code>## ---- chunk-label</code> (at least four
+dashes before the chunk label) in the script; (2) Manually specify the
+labels, starting and ending positions of code chunks in the script.
+</p>
+<p>Alternatively, the external file can be a <span class="pkg">knitr</span> source document (e.g.,
+an R Markdown <code>.Rmd</code> or R Sweave <code>.Rnw</code> file) instead of an R script. In this
+case (detected automatically from the file extension or content, when
+<code>labels</code> is not specified), the code chunks in the document are read in and
+keyed by their chunk labels; chunks without a label are given an automatic
+label. Text and inline code outside code chunks are ignored.
+</p>
+<p>The second approach will be used only when <code>labels</code> is not <code>NULL</code>.
+For this approach, if <code>from</code> is <code>NULL</code>, the starting position is 1;
+if <code>to</code> is <code>NULL</code>, each of its element takes the next element of
+<code>from</code> minus 1, and the last element of <code>to</code> will be the length of
+<code>lines</code> (e.g. when <code>from = c(1, 3, 8)</code> and the script has 10 lines
+in total, <code>to</code> will be <code>c(2, 7, 10)</code>). Alternatively, <code>from</code>
+and <code>to</code> can be character vectors as regular expressions to specify the
+positions; when their length is 1, the single regular expression will be
+matched against the <code>lines</code> vector, otherwise each element of
+<code>from</code>/<code>to</code> is matched against <code>lines</code> and the match is
+supposed to be unique so that the numeric positions returned from
+<code>grep()</code> will be of the same length of <code>from</code>/<code>to</code>. Note
+<code>labels</code> always has to match the length of <code>from</code> and <code>to</code>.
+</p>
+<h2 id="sec:value" class="unnumbered">Value</h2>
+<p>As a side effect, code chunks are read into the current session so
+that future chunks can (re)use the code by chunk label references. If an
+external chunk has the same label as a chunk in the current session, chunk
+label references by future chunks will refer to the external chunk.
+</p>
+<h2 id="sec:note" class="unnumbered">Note</h2>
+<p>This function can only be used in a chunk which is <em>not</em> cached
+(chunk option <code>cache = FALSE</code>), and the code is read and stored in the
+current session <em>without</em> being executed (to actually run the code,
+you have to use a chunk with a corresponding label).
+</p>
+<h2 id="sec:author-s" class="unnumbered">Author(s)</h2>
+<p>Yihui Xie; the idea of the second approach came from Peter
+Ruckdeschel (author of the <span class="pkg">SweaveListingUtils</span> package)
+</p>
+<h2 id="sec:references" class="unnumbered">References</h2>
+<p><a href="https://yihui.org/knitr/demo/externalization/">https://yihui.org/knitr/demo/externalization/</a>
+</p>
+<h2 id="sec:examples" class="unnumbered">Examples</h2>
+<pre><code class="language-r">## put this in foo.R and read_chunk('foo.R')
+
+## ---- my-label ----
+1 + 1
+</code></pre>
+<pre><code>#&gt; [1] 2
+</code></pre>
+<pre><code class="language-r">lm(y ~ x, data = data.frame(x = 1:10, y = rnorm(10)))
+</code></pre>
+<pre><code>#&gt; Call:
+#&gt; lm(formula = y ~ x, data = data.frame(x = 1:10, y = rnorm(10)))
+#&gt; 
+#&gt; Coefficients:
+#&gt; (Intercept)            x  
+#&gt;    -0.40584     -0.03323  
+</code></pre>
+<pre><code class="language-r">## later you can use &lt;&lt;my-label&gt;&gt;= to reference this chunk
+
+## the 2nd approach
+code = c(&quot;#@a&quot;, &quot;1+1&quot;, &quot;#@b&quot;, &quot;#@a&quot;, &quot;rnorm(10)&quot;, &quot;#@b&quot;)
+read_chunk(lines = code, labels = &quot;foo&quot;)  # put all code into one chunk
+read_chunk(lines = code, labels = &quot;foo&quot;, from = 2, to = 2)  # line 2
+read_chunk(
+  lines = code, labels = c(&quot;foo&quot;, &quot;bar&quot;), from = c(1, 4), to = c(3, 6)
+)
+# automatically figure out 'to'
+read_chunk(lines = code, labels = c(&quot;foo&quot;, &quot;bar&quot;), from = c(1, 4))
+read_chunk(
+  lines = code, labels = c(&quot;foo&quot;, &quot;bar&quot;), from = &quot;^#@a&quot;, to = &quot;^#@b&quot;
+)
+read_chunk(
+  lines = code, labels = c(&quot;foo&quot;, &quot;bar&quot;),
+  from = &quot;^#@a&quot;, to = &quot;^#@b&quot;, from.offset = 1, to.offset = -1
+)
+
+## later you can use, e.g., &lt;&lt;foo&gt;&gt;=
+knitr::knit_code$get() # use this to check chunks in the current session
+</code></pre>
+<pre><code>#&gt; $foo
+#&gt; [1] &quot;1+1&quot;
+#&gt; 
+#&gt; $bar
+#&gt; [1] &quot;rnorm(10)&quot;
+</code></pre>
+<pre><code class="language-r">knitr::knit_code$restore() # clean up the session
+</code></pre>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/manual.min.css">
+
+</article>
+</main>
+<footer><div class="flex-col">
+<p>Developed by <a href="https://yihui.org">Yihui Xie</a></p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.31</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/link-functions.min.js" defer></script>
+</body>
+</html>

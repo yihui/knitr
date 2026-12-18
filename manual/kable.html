@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.0.31">
+<title>Create tables in LaTeX, HTML, Markdown and reStructuredText</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/prism-xcode.min.css">
+<meta name="function-index" content="../function-index.json">
+</head>
+<body>
+<nav class="site-nav"><p><a href="../index.html" class="brand">knitr</a> <small class="version">v1.52.5</small>
+<a href="../articles.html">Articles</a>
+<a href="../manual.html">Manual</a>
+<a href="../news.html">News</a>
+<a href="../playground/">Playground</a>
+<span class="site-tools">
+<a href="https://github.com/yihui/knitr/" title="GitHub repository"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6v-2c-1.7.4-2.1-.6-2.1-.6-.3-.6-.7-.8-.7-.8-.5-.4 0-.4 0-.4.6 0 .9.6.9.6.5.8 1.3.6 1.9.4.1-.4.3-.7.4-.8C4.5 11.8 3 11.3 3 8.8c0-.7.3-1.3.7-1.8-.1-.2-.3-.9.1-1.8 0 0 .6-.2 1.8.7a6 6 0 0 1 4.8 0c1.2-.9 1.8-.7 1.8-.7.4.9.2 1.6.1 1.8.4.5.7 1.1.7 1.8 0 2.5-1.5 3-2.9 3.2.3.2.5.7.5 1.3v2.3A8 8 0 0 0 8 0"/></svg></a>
+</span></p></nav>
+<header class="frontmatter">
+<div class="title"><h1>Create tables in LaTeX, HTML, Markdown and reStructuredText</h1></div>
+
+
+
+</header>
+<main>
+<article class="">
+<nav id="TOC" class="side side-left">
+<ul>
+<li><a href="#sec:description">Description</a></li>
+<li><a href="#sec:usage">Usage</a></li>
+<li><a href="#sec:arguments">Arguments</a></li>
+<li><a href="#sec:details">Details</a></li>
+<li><a href="#sec:value">Value</a></li>
+<li><a href="#sec:arguments-for-the-latex-format">Arguments for the <code>latex</code> format</a></li>
+<li><a href="#sec:arguments-for-the-html-format">Arguments for the <code>html</code> format</a></li>
+<li><a href="#sec:arguments-for-the-pipe-simple-rst-jira-and-org-formats">Arguments for the <code>pipe</code>, <code>simple</code>, <code>rst</code>, <code>jira</code>, and <code>org</code> formats</a></li>
+<li><a href="#sec:note">Note</a></li>
+<li><a href="#sec:references">References</a></li>
+<li><a href="#sec:see-also">See Also</a></li>
+<li><a href="#sec:examples">Examples</a></li>
+</ul>
+</nav>
+<h2 id="sec:description" class="unnumbered">Description</h2>
+<p>A very simple table generator, and it is simple by design. It is not intended
+to replace any other R packages for making tables. The <code>kable()</code>
+function returns a single table for a single data object, and returns a table
+that contains multiple tables if the input object is a list of data objects.
+The <code>kables()</code> function is similar to <code>kable(x)</code> when <code>x</code> is a
+list of data objects, but <code>kables()</code> accepts a list of <code>kable()</code>
+values directly instead of data objects (see examples below).
+</p>
+<h2 id="sec:usage" class="unnumbered">Usage</h2>
+<pre><code class="language-r">kable(
+  x,
+  format,
+  digits = getOption("digits"),
+  row.names = NA,
+  col.names = NA,
+  align,
+  caption = opts_current$get("tab.cap"),
+  label = NULL,
+  format.args = list(),
+  escape = TRUE,
+  na = getOption("knitr.kable.NA"),
+  ...
+)
+
+kables(x, format, caption = NULL, label = NULL)</code></pre>
+<h2 id="sec:arguments" class="unnumbered">Arguments</h2>
+<table class="desc-table" role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>For <code>kable()</code>, <code>x</code> is an R object, which is typically a
+matrix or data frame. For <code>kables()</code>, a list with each element being a
+returned value from <code>kable()</code>.</p>
+</td></tr>
+<tr><td><code>format</code></td>
+<td>
+<p>A character string. Possible values are <code>latex</code>,
+<code>html</code>, <code>pipe</code> (Pandoc's pipe tables), <code>simple</code> (Pandoc's
+simple tables), <code>rst</code>, <code>jira</code>, and <code>org</code> (Emacs Org-mode).
+The value of this argument will be automatically determined if the function
+is called within a <span class="pkg">knitr</span> document. The <code>format</code> value can also
+be set in the global option <code>knitr.table.format</code>. If <code>format</code> is
+a function, it must return a character string.</p>
+</td></tr>
+<tr><td><code>digits</code></td>
+<td>
+<p>Maximum number of digits for numeric columns, passed to
+<code>round()</code>. This can also be a vector of length <code>ncol(x)</code>, to set
+the number of digits for individual columns.</p>
+</td></tr>
+<tr><td><code>row.names</code></td>
+<td>
+<p>Whether to include row names. By default, row names are
+included if <code>rownames(x)</code> is neither <code>NULL</code> nor identical to
+<code>1:nrow(x)</code>.</p>
+</td></tr>
+<tr><td><code>col.names</code></td>
+<td>
+<p>A character vector of column names to be used in the table.</p>
+</td></tr>
+<tr><td><code>align</code></td>
+<td>
+<p>Column alignment: a character vector consisting of <code>'l'</code>
+(left), <code>'c'</code> (center) and/or <code>'r'</code> (right). By default or if
+<code>align = NULL</code>, numeric columns are right-aligned, and other columns
+are left-aligned. If <code>length(align) == 1L</code>, the string will be
+expanded to a vector of individual letters, e.g. <code>'clc'</code> becomes
+<code>c('c', 'l', 'c')</code>, unless the output format is LaTeX.</p>
+</td></tr>
+<tr><td><code>caption</code></td>
+<td>
+<p>The table caption. By default, it is retrieved from the chunk
+option <code>tab.cap</code>.</p>
+</td></tr>
+<tr><td><code>label</code></td>
+<td>
+<p>The table reference label. By default, the label is obtained
+from <code>knitr::<a href="opts-chunk.html">opts_current</a>$get('label')</code> (i.e., the current
+chunk label). To disable the label, use <code>label = NA</code>.</p>
+</td></tr>
+<tr><td><code>format.args</code></td>
+<td>
+<p>A list of arguments to be passed to <code><a href="https://rdrr.io/r/base/format.html">format()</a></code>
+to format table values, e.g. <code>list(big.mark = ',')</code>.</p>
+</td></tr>
+<tr><td><code>escape</code></td>
+<td>
+<p>Whether to escape special characters when producing HTML or
+LaTeX tables. When <code>escape = FALSE</code>, you have to make sure that
+special characters will not trigger syntax errors in LaTeX or HTML.</p>
+</td></tr>
+<tr><td><code>na</code></td>
+<td>
+<p>The character string to display for missing values (<code>NA</code>) in the
+table. This is the per-call equivalent of the global option
+<code>knitr.kable.NA</code>, which it defaults to (so <code>NA</code>s are shown as <code>NA</code> unless
+the option is set), e.g. <code>na = ''</code> to hide <code>NA</code> values in a single table.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Other arguments (see Examples and References).</p>
+</td></tr>
+</table>
+<h2 id="sec:details" class="unnumbered">Details</h2>
+<p>Missing values (<code>NA</code>) in the table are displayed as <code>NA</code> by
+default. If you want to display them with other characters, you can set the
+option <code>knitr.kable.NA</code>, e.g. <code>options(knitr.kable.NA = '')</code> to
+hide <code>NA</code> values, or use the <code>na</code> argument to do this for a single table.
+</p>
+<p>You can set the option <code>knitr.kable.max_rows</code> to limit the number of
+rows to show in the table, e.g., <code>options(knitr.kable.max_rows = 30)</code>.
+</p>
+<p>By default, leading and trailing white spaces in table cells are trimmed. To
+preserve them (e.g. to align numbers with a monospace font in the Markdown
+source), set the option <code>knitr.kable.keep.whitespace</code> to <code>TRUE</code>, e.g.,
+<code>options(knitr.kable.keep.whitespace = TRUE)</code>.
+</p>
+<h2 id="sec:value" class="unnumbered">Value</h2>
+<p>A character vector of the table source code.
+</p>
+<h2 id="sec:arguments-for-the-latex-format" class="unnumbered">Arguments for the <code>latex</code> format</h2>
+<dl>
+<dt><code>booktabs</code></dt><dd><p>(<code>FALSE</code>) Whether to use the <span class="pkg">booktabs</span> package
+style, i.e., generate <code>\toprule</code>, <code>\midrule</code>, and <code>\bottomrule</code>
+rules (and no vertical lines) instead of <code>\hline</code>.</p>
+</dd>
+<dt><code>longtable</code></dt><dd><p>(<code>FALSE</code>) Whether to use the <span class="pkg">longtable</span> package to
+generate a table that may span multiple pages. This is a shortcut for
+<code>tabular = 'longtable'</code>.</p>
+</dd>
+<dt><code>tabular</code></dt><dd><p>The name of the LaTeX tabular environment, e.g.,
+<code>'tabular'</code> (the default), <code>'longtable'</code>, <code>'tabularx'</code>, or
+<code>'xltabular'</code>.</p>
+</dd>
+<dt><code>valign</code></dt><dd><p>The vertical alignment of the table specified in the
+optional (or, for <code>tabularx</code>/<code>xltabular</code>, the mandatory) argument of
+the tabular environment, e.g., <code>'[t]'</code>. Only applied when a <code>caption</code>
+is present or <code>valign</code> is explicitly provided.</p>
+</dd>
+<dt><code>position</code></dt><dd><p>The floating position of the <code>table</code> environment,
+e.g., <code>'h'</code>, <code>'!htbp'</code>. Only used when the table is wrapped in a
+<code>table</code> environment (i.e., when there is a caption).</p>
+</dd>
+<dt><code>centering</code></dt><dd><p>(<code>TRUE</code>) Whether to center the table with
+<code>\centering</code> (only takes effect when a <code>caption</code> is present).</p>
+</dd>
+<dt><code>vline</code></dt><dd><p>The vertical line separator between columns in the tabular
+preamble (defaults to <code>''</code> for <code>booktabs = TRUE</code>, otherwise <code>'|'</code>).
+Can be set globally via the option <code>knitr.table.vline</code>.</p>
+</dd>
+<dt><code>toprule</code>, <code>midrule</code>, <code>bottomrule</code></dt><dd><p>The horizontal rules at the
+top of the table, after the header row, and at the bottom of the table,
+respectively. They default to <code>\toprule</code>/<code>\midrule</code>/<code>\bottomrule</code>
+for <code>booktabs = TRUE</code>, otherwise <code>\hline</code>. Each can also be set
+globally via the options <code>knitr.table.toprule</code>,
+<code>knitr.table.midrule</code>, and <code>knitr.table.bottomrule</code>.</p>
+</dd>
+<dt><code>linesep</code></dt><dd><p>The separator(s) between rows in the table body. By
+default, an empty separator is used and (for <code>booktabs = TRUE</code>) an
+<code>\addlinespace</code> is inserted after every 5 rows; for <code>booktabs = FALSE</code>, <code>\hline</code> is used between all rows. Provide a character vector
+to control the separators (it is recycled over the body rows).</p>
+</dd>
+<dt><code>caption.short</code></dt><dd><p>A short caption for the table, used in the List of
+Tables (the optional argument of <code>\caption[]{}</code>).</p>
+</dd>
+<dt><code>caption.pos</code></dt><dd><p>The position of the caption relative to the table,
+either <code>'top'</code> (the default) or <code>'bottom'</code>. It only applies to tables
+wrapped in a floating <code>table</code> environment (i.e., not <code>longtable</code> or
+<code>xltabular</code>, which always place the caption at the top). The default can
+be set globally via <code>options(knitr.table.caption.pos = 'bottom')</code>.</p>
+</dd>
+<dt><code>table.envir</code></dt><dd><p>The LaTeX environment that wraps the tabular
+environment, e.g., <code>'table'</code> (the default when a caption is present) or
+<code>'table*'</code>.</p>
+</dd>
+<dt><code>numeric.math</code></dt><dd><p>Whether to typeset numeric columns in math mode,
+which improves rendering of minus signs, infinite values, and scientific
+notation. The default can be set globally via
+<code>options(knitr.table.numeric.math = TRUE)</code>.</p>
+</dd>
+</dl>
+<h2 id="sec:arguments-for-the-html-format" class="unnumbered">Arguments for the <code>html</code> format</h2>
+<dl>
+<dt><code>table.attr</code></dt><dd><p>A character string of attributes for the <code>&lt;table&gt;</code>
+tag, e.g., <code>'class="table" id="mytable"'</code>. Can be set globally via the
+option <code>knitr.table.html.attr</code>.</p>
+</dd>
+</dl>
+<p>Column headers are always given the <code>scope="col"</code> attribute for
+accessibility. In addition, if the option <code>knitr.table.html.row.header</code> is
+set to <code>TRUE</code>, the row-name cells (i.e., the first column when row names are
+included) are marked up as row headers with <code>&lt;th scope="row"&gt;</code> instead of
+<code>&lt;td&gt;</code>. This is off by default because <code>&lt;th&gt;</code> cells may be rendered
+differently from <code>&lt;td&gt;</code> (e.g., in bold) and could affect existing styles.
+</p>
+<h2 id="sec:arguments-for-the-pipe-simple-rst-jira-and-org-formats" class="unnumbered">Arguments for the <code>pipe</code>, <code>simple</code>, <code>rst</code>, <code>jira</code>, and <code>org</code> formats</h2>
+<dl>
+<dt><code>padding</code></dt><dd><p>(<code>1</code>) The number of spaces used to pad table cells. Set
+<code>padding = 0</code> for no inner padding. Not used by the <code>rst</code> format.</p>
+</dd>
+<dt><code>caption.label</code></dt><dd><p>The prefix printed before the caption. It defaults
+to <code>'Table:'</code> for the <code>pipe</code> format and <code>'#+CAPTION:'</code> for the
+<code>org</code> format.</p>
+</dd>
+</dl>
+<h2 id="sec:note" class="unnumbered">Note</h2>
+<p>When using <code>kable()</code> as a <em>top-level</em> expression, you do not
+need to explicitly <code>print()</code> it due to R's automatic implicit
+printing. When it is wrapped inside other expressions (such as a
+<code>for</code> loop), you must explicitly <code>print(kable(...))</code>.
+</p>
+<h2 id="sec:references" class="unnumbered">References</h2>
+<p>See
+<a href="https://pkg.yihui.org/rmarkdown-cookbook/kable.html">https://pkg.yihui.org/rmarkdown-cookbook/kable.html</a> for some
+examples about this function, including specific arguments according to the
+<code>format</code> selected.
+</p>
+<h2 id="sec:see-also" class="unnumbered">See Also</h2>
+<p>Other R packages such as <span class="pkg">huxtable</span>, <span class="pkg">xtable</span>,
+<span class="pkg">kableExtra</span>, <span class="pkg">gt</span> and <span class="pkg">tables</span> for HTML and LaTeX tables, and
+<span class="pkg">ascii</span> and <span class="pkg">pander</span> for different flavors of markdown output and
+some advanced features and table styles. For more on other packages for
+creating tables, see
+<a href="https://pkg.yihui.org/rmarkdown-cookbook/table-other.html">https://pkg.yihui.org/rmarkdown-cookbook/table-other.html</a>.
+</p>
+<h2 id="sec:examples" class="unnumbered">Examples</h2>
+<pre><code class="language-r">d1 = head(iris); d2 = head(mtcars)
+# pipe tables by default
+kable(d1)
+</code></pre>
+<pre><code>#&gt; | Sepal.Length| Sepal.Width| Petal.Length| Petal.Width|Species |
+#&gt; |------------:|-----------:|------------:|-----------:|:-------|
+#&gt; |          5.1|         3.5|          1.4|         0.2|setosa  |
+#&gt; |          4.9|         3.0|          1.4|         0.2|setosa  |
+#&gt; |          4.7|         3.2|          1.3|         0.2|setosa  |
+#&gt; |          4.6|         3.1|          1.5|         0.2|setosa  |
+#&gt; |          5.0|         3.6|          1.4|         0.2|setosa  |
+#&gt; |          5.4|         3.9|          1.7|         0.4|setosa  |
+</code></pre>
+<pre><code class="language-r">kable(d2[, 1:5])
+</code></pre>
+<pre><code>#&gt; |                  |  mpg| cyl| disp|  hp| drat|
+#&gt; |:-----------------|----:|---:|----:|---:|----:|
+#&gt; |Mazda RX4         | 21.0|   6|  160| 110| 3.90|
+#&gt; |Mazda RX4 Wag     | 21.0|   6|  160| 110| 3.90|
+#&gt; |Datsun 710        | 22.8|   4|  108|  93| 3.85|
+#&gt; |Hornet 4 Drive    | 21.4|   6|  258| 110| 3.08|
+#&gt; |Hornet Sportabout | 18.7|   8|  360| 175| 3.15|
+#&gt; |Valiant           | 18.1|   6|  225| 105| 2.76|
+</code></pre>
+<pre><code class="language-r"># no inner padding
+kable(d2, format = &quot;pipe&quot;, padding = 0)
+</code></pre>
+<pre><code>#&gt; |                 | mpg|cyl|disp| hp|drat|   wt| qsec| vs| am|gear|carb|
+#&gt; |:----------------|---:|--:|---:|--:|---:|----:|----:|--:|--:|---:|---:|
+#&gt; |Mazda RX4        |21.0|  6| 160|110|3.90|2.620|16.46|  0|  1|   4|   4|
+#&gt; |Mazda RX4 Wag    |21.0|  6| 160|110|3.90|2.875|17.02|  0|  1|   4|   4|
+#&gt; |Datsun 710       |22.8|  4| 108| 93|3.85|2.320|18.61|  1|  1|   4|   1|
+#&gt; |Hornet 4 Drive   |21.4|  6| 258|110|3.08|3.215|19.44|  1|  0|   3|   1|
+#&gt; |Hornet Sportabout|18.7|  8| 360|175|3.15|3.440|17.02|  0|  0|   3|   2|
+#&gt; |Valiant          |18.1|  6| 225|105|2.76|3.460|20.22|  1|  0|   3|   1|
+</code></pre>
+<pre><code class="language-r"># more padding
+kable(d2, format = &quot;pipe&quot;, padding = 2)
+</code></pre>
+<pre><code>#&gt; |                   |   mpg|  cyl|  disp|   hp|  drat|     wt|   qsec|  vs|  am|  gear|  carb|
+#&gt; |:------------------|-----:|----:|-----:|----:|-----:|------:|------:|---:|---:|-----:|-----:|
+#&gt; |Mazda RX4          |  21.0|    6|   160|  110|  3.90|  2.620|  16.46|   0|   1|     4|     4|
+#&gt; |Mazda RX4 Wag      |  21.0|    6|   160|  110|  3.90|  2.875|  17.02|   0|   1|     4|     4|
+#&gt; |Datsun 710         |  22.8|    4|   108|   93|  3.85|  2.320|  18.61|   1|   1|     4|     1|
+#&gt; |Hornet 4 Drive     |  21.4|    6|   258|  110|  3.08|  3.215|  19.44|   1|   0|     3|     1|
+#&gt; |Hornet Sportabout  |  18.7|    8|   360|  175|  3.15|  3.440|  17.02|   0|   0|     3|     2|
+#&gt; |Valiant            |  18.1|    6|   225|  105|  2.76|  3.460|  20.22|   1|   0|     3|     1|
+</code></pre>
+<pre><code class="language-r">kable(d1, format = &quot;latex&quot;)
+</code></pre>
+<pre><code>#&gt; \begin{tabular}{r|r|r|r|l}
+#&gt; \hline
+#&gt; Sepal.Length &amp; Sepal.Width &amp; Petal.Length &amp; Petal.Width &amp; Species\\
+#&gt; \hline
+#&gt; 5.1 &amp; 3.5 &amp; 1.4 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 4.9 &amp; 3.0 &amp; 1.4 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 4.7 &amp; 3.2 &amp; 1.3 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 4.6 &amp; 3.1 &amp; 1.5 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 5.0 &amp; 3.6 &amp; 1.4 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 5.4 &amp; 3.9 &amp; 1.7 &amp; 0.4 &amp; setosa\\
+#&gt; \hline
+#&gt; \end{tabular}
+</code></pre>
+<pre><code class="language-r">kable(d1, format = &quot;html&quot;)
+</code></pre>
+<pre><code>#&gt; &lt;table class=&quot;desc-table&quot;&gt;
+#&gt;  &lt;thead&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; Sepal.Length &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; Sepal.Width &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; Petal.Length &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; Petal.Width &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:left;&quot;&gt; Species &lt;/th&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;  &lt;/thead&gt;
+#&gt; &lt;tbody&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 5.1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.5 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4.9 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4.7 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.3 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4.6 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.5 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 5.0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.6 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 5.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.9 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.7 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt; &lt;/tbody&gt;
+#&gt; &lt;/table&gt;
+</code></pre>
+<pre><code class="language-r">kable(d1, format = &quot;latex&quot;, caption = &quot;Title of the table&quot;)
+</code></pre>
+<pre><code>#&gt; \begin{table}
+#&gt; 
+#&gt; \caption{Title of the table}
+#&gt; \centering
+#&gt; \begin{tabular}[t]{r|r|r|r|l}
+#&gt; \hline
+#&gt; Sepal.Length &amp; Sepal.Width &amp; Petal.Length &amp; Petal.Width &amp; Species\\
+#&gt; \hline
+#&gt; 5.1 &amp; 3.5 &amp; 1.4 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 4.9 &amp; 3.0 &amp; 1.4 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 4.7 &amp; 3.2 &amp; 1.3 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 4.6 &amp; 3.1 &amp; 1.5 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 5.0 &amp; 3.6 &amp; 1.4 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 5.4 &amp; 3.9 &amp; 1.7 &amp; 0.4 &amp; setosa\\
+#&gt; \hline
+#&gt; \end{tabular}
+#&gt; \end{table}
+</code></pre>
+<pre><code class="language-r">kable(d1, format = &quot;html&quot;, caption = &quot;Title of the table&quot;)
+</code></pre>
+<pre><code>#&gt; &lt;table class=&quot;desc-table&quot;&gt;
+#&gt; &lt;caption&gt;Title of the table&lt;/caption&gt;
+#&gt;  &lt;thead&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; Sepal.Length &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; Sepal.Width &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; Petal.Length &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; Petal.Width &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:left;&quot;&gt; Species &lt;/th&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;  &lt;/thead&gt;
+#&gt; &lt;tbody&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 5.1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.5 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4.9 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4.7 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.3 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4.6 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.5 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 5.0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.6 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 5.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.9 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.7 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt; &lt;/tbody&gt;
+#&gt; &lt;/table&gt;
+</code></pre>
+<pre><code class="language-r"># use the booktabs package
+kable(mtcars, format = &quot;latex&quot;, booktabs = TRUE)
+</code></pre>
+<pre><code>#&gt; \begin{tabular}{lrrrrrrrrrrr}
+#&gt; \toprule
+#&gt;   &amp; mpg &amp; cyl &amp; disp &amp; hp &amp; drat &amp; wt &amp; qsec &amp; vs &amp; am &amp; gear &amp; carb\\
+#&gt; \midrule
+#&gt; Mazda RX4 &amp; 21.0 &amp; 6 &amp; 160.0 &amp; 110 &amp; 3.90 &amp; 2.620 &amp; 16.46 &amp; 0 &amp; 1 &amp; 4 &amp; 4\\
+#&gt; Mazda RX4 Wag &amp; 21.0 &amp; 6 &amp; 160.0 &amp; 110 &amp; 3.90 &amp; 2.875 &amp; 17.02 &amp; 0 &amp; 1 &amp; 4 &amp; 4\\
+#&gt; Datsun 710 &amp; 22.8 &amp; 4 &amp; 108.0 &amp; 93 &amp; 3.85 &amp; 2.320 &amp; 18.61 &amp; 1 &amp; 1 &amp; 4 &amp; 1\\
+#&gt; Hornet 4 Drive &amp; 21.4 &amp; 6 &amp; 258.0 &amp; 110 &amp; 3.08 &amp; 3.215 &amp; 19.44 &amp; 1 &amp; 0 &amp; 3 &amp; 1\\
+#&gt; Hornet Sportabout &amp; 18.7 &amp; 8 &amp; 360.0 &amp; 175 &amp; 3.15 &amp; 3.440 &amp; 17.02 &amp; 0 &amp; 0 &amp; 3 &amp; 2\\
+#&gt; \addlinespace
+#&gt; Valiant &amp; 18.1 &amp; 6 &amp; 225.0 &amp; 105 &amp; 2.76 &amp; 3.460 &amp; 20.22 &amp; 1 &amp; 0 &amp; 3 &amp; 1\\
+#&gt; Duster 360 &amp; 14.3 &amp; 8 &amp; 360.0 &amp; 245 &amp; 3.21 &amp; 3.570 &amp; 15.84 &amp; 0 &amp; 0 &amp; 3 &amp; 4\\
+#&gt; Merc 240D &amp; 24.4 &amp; 4 &amp; 146.7 &amp; 62 &amp; 3.69 &amp; 3.190 &amp; 20.00 &amp; 1 &amp; 0 &amp; 4 &amp; 2\\
+#&gt; Merc 230 &amp; 22.8 &amp; 4 &amp; 140.8 &amp; 95 &amp; 3.92 &amp; 3.150 &amp; 22.90 &amp; 1 &amp; 0 &amp; 4 &amp; 2\\
+#&gt; Merc 280 &amp; 19.2 &amp; 6 &amp; 167.6 &amp; 123 &amp; 3.92 &amp; 3.440 &amp; 18.30 &amp; 1 &amp; 0 &amp; 4 &amp; 4\\
+#&gt; \addlinespace
+#&gt; Merc 280C &amp; 17.8 &amp; 6 &amp; 167.6 &amp; 123 &amp; 3.92 &amp; 3.440 &amp; 18.90 &amp; 1 &amp; 0 &amp; 4 &amp; 4\\
+#&gt; Merc 450SE &amp; 16.4 &amp; 8 &amp; 275.8 &amp; 180 &amp; 3.07 &amp; 4.070 &amp; 17.40 &amp; 0 &amp; 0 &amp; 3 &amp; 3\\
+#&gt; Merc 450SL &amp; 17.3 &amp; 8 &amp; 275.8 &amp; 180 &amp; 3.07 &amp; 3.730 &amp; 17.60 &amp; 0 &amp; 0 &amp; 3 &amp; 3\\
+#&gt; Merc 450SLC &amp; 15.2 &amp; 8 &amp; 275.8 &amp; 180 &amp; 3.07 &amp; 3.780 &amp; 18.00 &amp; 0 &amp; 0 &amp; 3 &amp; 3\\
+#&gt; Cadillac Fleetwood &amp; 10.4 &amp; 8 &amp; 472.0 &amp; 205 &amp; 2.93 &amp; 5.250 &amp; 17.98 &amp; 0 &amp; 0 &amp; 3 &amp; 4\\
+#&gt; \addlinespace
+#&gt; Lincoln Continental &amp; 10.4 &amp; 8 &amp; 460.0 &amp; 215 &amp; 3.00 &amp; 5.424 &amp; 17.82 &amp; 0 &amp; 0 &amp; 3 &amp; 4\\
+#&gt; Chrysler Imperial &amp; 14.7 &amp; 8 &amp; 440.0 &amp; 230 &amp; 3.23 &amp; 5.345 &amp; 17.42 &amp; 0 &amp; 0 &amp; 3 &amp; 4\\
+#&gt; Fiat 128 &amp; 32.4 &amp; 4 &amp; 78.7 &amp; 66 &amp; 4.08 &amp; 2.200 &amp; 19.47 &amp; 1 &amp; 1 &amp; 4 &amp; 1\\
+#&gt; Honda Civic &amp; 30.4 &amp; 4 &amp; 75.7 &amp; 52 &amp; 4.93 &amp; 1.615 &amp; 18.52 &amp; 1 &amp; 1 &amp; 4 &amp; 2\\
+#&gt; Toyota Corolla &amp; 33.9 &amp; 4 &amp; 71.1 &amp; 65 &amp; 4.22 &amp; 1.835 &amp; 19.90 &amp; 1 &amp; 1 &amp; 4 &amp; 1\\
+#&gt; \addlinespace
+#&gt; Toyota Corona &amp; 21.5 &amp; 4 &amp; 120.1 &amp; 97 &amp; 3.70 &amp; 2.465 &amp; 20.01 &amp; 1 &amp; 0 &amp; 3 &amp; 1\\
+#&gt; Dodge Challenger &amp; 15.5 &amp; 8 &amp; 318.0 &amp; 150 &amp; 2.76 &amp; 3.520 &amp; 16.87 &amp; 0 &amp; 0 &amp; 3 &amp; 2\\
+#&gt; AMC Javelin &amp; 15.2 &amp; 8 &amp; 304.0 &amp; 150 &amp; 3.15 &amp; 3.435 &amp; 17.30 &amp; 0 &amp; 0 &amp; 3 &amp; 2\\
+#&gt; Camaro Z28 &amp; 13.3 &amp; 8 &amp; 350.0 &amp; 245 &amp; 3.73 &amp; 3.840 &amp; 15.41 &amp; 0 &amp; 0 &amp; 3 &amp; 4\\
+#&gt; Pontiac Firebird &amp; 19.2 &amp; 8 &amp; 400.0 &amp; 175 &amp; 3.08 &amp; 3.845 &amp; 17.05 &amp; 0 &amp; 0 &amp; 3 &amp; 2\\
+#&gt; \addlinespace
+#&gt; Fiat X1-9 &amp; 27.3 &amp; 4 &amp; 79.0 &amp; 66 &amp; 4.08 &amp; 1.935 &amp; 18.90 &amp; 1 &amp; 1 &amp; 4 &amp; 1\\
+#&gt; Porsche 914-2 &amp; 26.0 &amp; 4 &amp; 120.3 &amp; 91 &amp; 4.43 &amp; 2.140 &amp; 16.70 &amp; 0 &amp; 1 &amp; 5 &amp; 2\\
+#&gt; Lotus Europa &amp; 30.4 &amp; 4 &amp; 95.1 &amp; 113 &amp; 3.77 &amp; 1.513 &amp; 16.90 &amp; 1 &amp; 1 &amp; 5 &amp; 2\\
+#&gt; Ford Pantera L &amp; 15.8 &amp; 8 &amp; 351.0 &amp; 264 &amp; 4.22 &amp; 3.170 &amp; 14.50 &amp; 0 &amp; 1 &amp; 5 &amp; 4\\
+#&gt; Ferrari Dino &amp; 19.7 &amp; 6 &amp; 145.0 &amp; 175 &amp; 3.62 &amp; 2.770 &amp; 15.50 &amp; 0 &amp; 1 &amp; 5 &amp; 6\\
+#&gt; \addlinespace
+#&gt; Maserati Bora &amp; 15.0 &amp; 8 &amp; 301.0 &amp; 335 &amp; 3.54 &amp; 3.570 &amp; 14.60 &amp; 0 &amp; 1 &amp; 5 &amp; 8\\
+#&gt; Volvo 142E &amp; 21.4 &amp; 4 &amp; 121.0 &amp; 109 &amp; 4.11 &amp; 2.780 &amp; 18.60 &amp; 1 &amp; 1 &amp; 4 &amp; 2\\
+#&gt; \bottomrule
+#&gt; \end{tabular}
+</code></pre>
+<pre><code class="language-r"># use the longtable package
+kable(matrix(1000, ncol = 5), format = &quot;latex&quot;, digits = 2, longtable = TRUE)
+</code></pre>
+<pre><code>#&gt; \begin{longtable}{r|r|r|r|r}
+#&gt; \hline
+#&gt; 1000 &amp; 1000 &amp; 1000 &amp; 1000 &amp; 1000\\
+#&gt; \hline
+#&gt; \end{longtable}
+</code></pre>
+<pre><code class="language-r"># change LaTeX default table environment
+kable(d1, format = &quot;latex&quot;, caption = &quot;My table&quot;, table.envir = &quot;table*&quot;)
+</code></pre>
+<pre><code>#&gt; \begin{table*}
+#&gt; 
+#&gt; \caption{My table}
+#&gt; \centering
+#&gt; \begin{tabular}[t]{r|r|r|r|l}
+#&gt; \hline
+#&gt; Sepal.Length &amp; Sepal.Width &amp; Petal.Length &amp; Petal.Width &amp; Species\\
+#&gt; \hline
+#&gt; 5.1 &amp; 3.5 &amp; 1.4 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 4.9 &amp; 3.0 &amp; 1.4 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 4.7 &amp; 3.2 &amp; 1.3 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 4.6 &amp; 3.1 &amp; 1.5 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 5.0 &amp; 3.6 &amp; 1.4 &amp; 0.2 &amp; setosa\\
+#&gt; \hline
+#&gt; 5.4 &amp; 3.9 &amp; 1.7 &amp; 0.4 &amp; setosa\\
+#&gt; \hline
+#&gt; \end{tabular}
+#&gt; \end{table*}
+</code></pre>
+<pre><code class="language-r"># add some table attributes
+kable(d1, format = &quot;html&quot;, table.attr = 'id=&quot;mytable&quot;')
+</code></pre>
+<pre><code>#&gt; &lt;table class=&quot;desc-table&quot; id=&quot;mytable&quot;&gt;
+#&gt;  &lt;thead&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; Sepal.Length &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; Sepal.Width &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; Petal.Length &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; Petal.Width &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:left;&quot;&gt; Species &lt;/th&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;  &lt;/thead&gt;
+#&gt; &lt;tbody&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 5.1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.5 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4.9 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4.7 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.3 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4.6 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.5 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 5.0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.6 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.2 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 5.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.9 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1.7 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; setosa &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt; &lt;/tbody&gt;
+#&gt; &lt;/table&gt;
+</code></pre>
+<pre><code class="language-r"># reST output
+kable(d2, format = &quot;rst&quot;)
+</code></pre>
+<pre><code>#&gt; =================  ====  ===  ====  ===  ====  =====  =====  ===  ===  ====  ====
+#&gt; \                   mpg  cyl  disp   hp  drat     wt   qsec   vs   am  gear  carb
+#&gt; =================  ====  ===  ====  ===  ====  =====  =====  ===  ===  ====  ====
+#&gt; Mazda RX4          21.0    6   160  110  3.90  2.620  16.46    0    1     4     4
+#&gt; Mazda RX4 Wag      21.0    6   160  110  3.90  2.875  17.02    0    1     4     4
+#&gt; Datsun 710         22.8    4   108   93  3.85  2.320  18.61    1    1     4     1
+#&gt; Hornet 4 Drive     21.4    6   258  110  3.08  3.215  19.44    1    0     3     1
+#&gt; Hornet Sportabout  18.7    8   360  175  3.15  3.440  17.02    0    0     3     2
+#&gt; Valiant            18.1    6   225  105  2.76  3.460  20.22    1    0     3     1
+#&gt; =================  ====  ===  ====  ===  ====  =====  =====  ===  ===  ====  ====
+</code></pre>
+<pre><code class="language-r"># no row names
+kable(d2, format = &quot;rst&quot;, row.names = FALSE)
+</code></pre>
+<pre><code>#&gt; ====  ===  ====  ===  ====  =====  =====  ===  ===  ====  ====
+#&gt;  mpg  cyl  disp   hp  drat     wt   qsec   vs   am  gear  carb
+#&gt; ====  ===  ====  ===  ====  =====  =====  ===  ===  ====  ====
+#&gt; 21.0    6   160  110  3.90  2.620  16.46    0    1     4     4
+#&gt; 21.0    6   160  110  3.90  2.875  17.02    0    1     4     4
+#&gt; 22.8    4   108   93  3.85  2.320  18.61    1    1     4     1
+#&gt; 21.4    6   258  110  3.08  3.215  19.44    1    0     3     1
+#&gt; 18.7    8   360  175  3.15  3.440  17.02    0    0     3     2
+#&gt; 18.1    6   225  105  2.76  3.460  20.22    1    0     3     1
+#&gt; ====  ===  ====  ===  ====  =====  =====  ===  ===  ====  ====
+</code></pre>
+<pre><code class="language-r"># Pandoc simple tables
+kable(d2, format = &quot;simple&quot;, caption = &quot;Title of the table&quot;)
+</code></pre>
+<pre><code>#&gt; Table: Title of the table
+#&gt; 
+#&gt;                       mpg   cyl   disp    hp   drat      wt    qsec   vs   am   gear   carb
+#&gt; ------------------  -----  ----  -----  ----  -----  ------  ------  ---  ---  -----  -----
+#&gt; Mazda RX4            21.0     6    160   110   3.90   2.620   16.46    0    1      4      4
+#&gt; Mazda RX4 Wag        21.0     6    160   110   3.90   2.875   17.02    0    1      4      4
+#&gt; Datsun 710           22.8     4    108    93   3.85   2.320   18.61    1    1      4      1
+#&gt; Hornet 4 Drive       21.4     6    258   110   3.08   3.215   19.44    1    0      3      1
+#&gt; Hornet Sportabout    18.7     8    360   175   3.15   3.440   17.02    0    0      3      2
+#&gt; Valiant              18.1     6    225   105   2.76   3.460   20.22    1    0      3      1
+</code></pre>
+<pre><code class="language-r"># format numbers using , as decimal point, and ' as thousands separator
+x = as.data.frame(matrix(rnorm(60, 1e6, 1e4), 10))
+kable(x, format.args = list(decimal.mark = &quot;,&quot;, big.mark = &quot;'&quot;))
+</code></pre>
+<pre><code>#&gt; |          V1|          V2|          V3|          V4|          V5|          V6|
+#&gt; |-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|
+#&gt; |   988'774,7|   989'977,6|   995'692,9| 1'008'929,7| 1'000'877,4| 1'005'317,7|
+#&gt; |   991'632,4|   991'123,1|   996'642,7|   991'429,0| 1'016'165,7| 1'020'489,7|
+#&gt; | 1'010'819,8|   994'948,0| 1'010'830,5|   989'593,4| 1'004'377,1|   997'914,4|
+#&gt; |   998'348,5| 1'005'645,5| 1'015'515,9| 1'005'336,4|   994'696,9| 1'003'113,2|
+#&gt; | 1'005'067,4| 1'012'352,6|   993'744,4| 1'023'919,5| 1'005'937,8|   999'885,9|
+#&gt; |   986'096,9| 1'008'611,5| 1'004'555,9|   997'078,2|   987'844,2| 1'002'148,6|
+#&gt; |   999'388,3|   992'337,8| 1'025'626,7| 1'010'586,3| 1'012'028,3|   982'677,0|
+#&gt; |   988'615,0|   998'403,6| 1'010'602,3| 1'002'124,0| 1'008'691,8| 1'004'636,3|
+#&gt; | 1'003'528,1| 1'010'211,7| 1'007'212,4| 1'007'259,8| 1'001'084,3| 1'001'355,3|
+#&gt; |   989'868,4|   995'263,3|   998'895,0|   991'354,3| 1'000'888,9|   998'482,8|
+</code></pre>
+<pre><code class="language-r"># save the value
+x = kable(d2, format = &quot;html&quot;)
+cat(x, sep = &quot;\n&quot;)
+</code></pre>
+<pre><code>#&gt; &lt;table class=&quot;desc-table&quot;&gt;
+#&gt;  &lt;thead&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;th style=&quot;text-align:left;&quot;&gt;   &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; mpg &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; cyl &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; disp &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; hp &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; drat &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; wt &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; qsec &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; vs &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; am &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; gear &lt;/th&gt;
+#&gt;    &lt;th scope=&quot;col&quot; style=&quot;text-align:right;&quot;&gt; carb &lt;/th&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;  &lt;/thead&gt;
+#&gt; &lt;tbody&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; Mazda RX4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 21.0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 6 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 160 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 110 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.90 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 2.620 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 16.46 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4 &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; Mazda RX4 Wag &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 21.0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 6 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 160 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 110 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.90 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 2.875 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 17.02 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4 &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; Datsun 710 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 22.8 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 108 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 93 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.85 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 2.320 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 18.61 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1 &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; Hornet 4 Drive &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 21.4 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 6 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 258 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 110 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.08 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.215 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 19.44 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1 &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; Hornet Sportabout &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 18.7 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 8 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 360 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 175 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.15 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.440 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 17.02 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 2 &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt;   &lt;tr&gt;
+#&gt;    &lt;td style=&quot;text-align:left;&quot;&gt; Valiant &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 18.1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 6 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 225 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 105 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 2.76 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3.460 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 20.22 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 0 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 3 &lt;/td&gt;
+#&gt;    &lt;td style=&quot;text-align:right;&quot;&gt; 1 &lt;/td&gt;
+#&gt;   &lt;/tr&gt;
+#&gt; &lt;/tbody&gt;
+#&gt; &lt;/table&gt;
+</code></pre>
+<pre><code class="language-r"># can also set options(knitr.table.format = 'html') so that the output is
+# HTML
+
+# multiple tables via either kable(list(x1, x2)) or
+# kables(list(kable(x1), kable(x2)))
+kable(list(d1, d2), caption = &quot;A tale of two tables&quot;)
+</code></pre>
+<pre><code>#&gt; Table: A tale of two tables
+#&gt; 
+#&gt; | Sepal.Length| Sepal.Width| Petal.Length| Petal.Width|Species |
+#&gt; |------------:|-----------:|------------:|-----------:|:-------|
+#&gt; |          5.1|         3.5|          1.4|         0.2|setosa  |
+#&gt; |          4.9|         3.0|          1.4|         0.2|setosa  |
+#&gt; |          4.7|         3.2|          1.3|         0.2|setosa  |
+#&gt; |          4.6|         3.1|          1.5|         0.2|setosa  |
+#&gt; |          5.0|         3.6|          1.4|         0.2|setosa  |
+#&gt; |          5.4|         3.9|          1.7|         0.4|setosa  |
+#&gt; 
+#&gt; |                  |  mpg| cyl| disp|  hp| drat|    wt|  qsec| vs| am| gear| carb|
+#&gt; |:-----------------|----:|---:|----:|---:|----:|-----:|-----:|--:|--:|----:|----:|
+#&gt; |Mazda RX4         | 21.0|   6|  160| 110| 3.90| 2.620| 16.46|  0|  1|    4|    4|
+#&gt; |Mazda RX4 Wag     | 21.0|   6|  160| 110| 3.90| 2.875| 17.02|  0|  1|    4|    4|
+#&gt; |Datsun 710        | 22.8|   4|  108|  93| 3.85| 2.320| 18.61|  1|  1|    4|    1|
+#&gt; |Hornet 4 Drive    | 21.4|   6|  258| 110| 3.08| 3.215| 19.44|  1|  0|    3|    1|
+#&gt; |Hornet Sportabout | 18.7|   8|  360| 175| 3.15| 3.440| 17.02|  0|  0|    3|    2|
+#&gt; |Valiant           | 18.1|   6|  225| 105| 2.76| 3.460| 20.22|  1|  0|    3|    1|
+</code></pre>
+<pre><code class="language-r">kables(
+  list(kable(d1, align = &quot;l&quot;), kable(d2)), caption = &quot;A tale of two tables&quot;
+)
+</code></pre>
+<pre><code>#&gt; Table: A tale of two tables
+#&gt; 
+#&gt; |Sepal.Length |Sepal.Width |Petal.Length |Petal.Width |Species |
+#&gt; |:------------|:-----------|:------------|:-----------|:-------|
+#&gt; |5.1          |3.5         |1.4          |0.2         |setosa  |
+#&gt; |4.9          |3.0         |1.4          |0.2         |setosa  |
+#&gt; |4.7          |3.2         |1.3          |0.2         |setosa  |
+#&gt; |4.6          |3.1         |1.5          |0.2         |setosa  |
+#&gt; |5.0          |3.6         |1.4          |0.2         |setosa  |
+#&gt; |5.4          |3.9         |1.7          |0.4         |setosa  |
+#&gt; 
+#&gt; |                  |  mpg| cyl| disp|  hp| drat|    wt|  qsec| vs| am| gear| carb|
+#&gt; |:-----------------|----:|---:|----:|---:|----:|-----:|-----:|--:|--:|----:|----:|
+#&gt; |Mazda RX4         | 21.0|   6|  160| 110| 3.90| 2.620| 16.46|  0|  1|    4|    4|
+#&gt; |Mazda RX4 Wag     | 21.0|   6|  160| 110| 3.90| 2.875| 17.02|  0|  1|    4|    4|
+#&gt; |Datsun 710        | 22.8|   4|  108|  93| 3.85| 2.320| 18.61|  1|  1|    4|    1|
+#&gt; |Hornet 4 Drive    | 21.4|   6|  258| 110| 3.08| 3.215| 19.44|  1|  0|    3|    1|
+#&gt; |Hornet Sportabout | 18.7|   8|  360| 175| 3.15| 3.440| 17.02|  0|  0|    3|    2|
+#&gt; |Valiant           | 18.1|   6|  225| 105| 2.76| 3.460| 20.22|  1|  0|    3|    1|
+</code></pre>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/manual.min.css">
+
+</article>
+</main>
+<footer><div class="flex-col">
+<p>Developed by <a href="https://yihui.org">Yihui Xie</a></p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.31</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/link-functions.min.js" defer></script>
+</body>
+</html>

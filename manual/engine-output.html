@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.0.31">
+<title>An output wrapper for language engine output</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/prism-xcode.min.css">
+<meta name="function-index" content="../function-index.json">
+</head>
+<body>
+<nav class="site-nav"><p><a href="../index.html" class="brand">knitr</a> <small class="version">v1.52.5</small>
+<a href="../articles.html">Articles</a>
+<a href="../manual.html">Manual</a>
+<a href="../news.html">News</a>
+<a href="../playground/">Playground</a>
+<span class="site-tools">
+<a href="https://github.com/yihui/knitr/" title="GitHub repository"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6v-2c-1.7.4-2.1-.6-2.1-.6-.3-.6-.7-.8-.7-.8-.5-.4 0-.4 0-.4.6 0 .9.6.9.6.5.8 1.3.6 1.9.4.1-.4.3-.7.4-.8C4.5 11.8 3 11.3 3 8.8c0-.7.3-1.3.7-1.8-.1-.2-.3-.9.1-1.8 0 0 .6-.2 1.8.7a6 6 0 0 1 4.8 0c1.2-.9 1.8-.7 1.8-.7.4.9.2 1.6.1 1.8.4.5.7 1.1.7 1.8 0 2.5-1.5 3-2.9 3.2.3.2.5.7.5 1.3v2.3A8 8 0 0 0 8 0"/></svg></a>
+</span></p></nav>
+<header class="frontmatter">
+<div class="title"><h1>An output wrapper for language engine output</h1></div>
+
+
+
+</header>
+<main>
+<article class="">
+<nav id="TOC" class="side side-left">
+<ul>
+<li><a href="#sec:description">Description</a></li>
+<li><a href="#sec:usage">Usage</a></li>
+<li><a href="#sec:arguments">Arguments</a></li>
+<li><a href="#sec:details">Details</a></li>
+<li><a href="#sec:value">Value</a></li>
+<li><a href="#sec:examples">Examples</a></li>
+</ul>
+</nav>
+<h2 id="sec:description" class="unnumbered">Description</h2>
+<p>If you have designed a language engine, you may call this function in the end
+to format and return the text output from your engine.
+</p>
+<h2 id="sec:usage" class="unnumbered">Usage</h2>
+<pre><code class="language-r">engine_output(options, code, out, extra = NULL)</code></pre>
+<h2 id="sec:arguments" class="unnumbered">Arguments</h2>
+<table class="desc-table" role = "presentation">
+<tr><td><code>options</code></td>
+<td>
+<p>A list of chunk options. Usually this is just the object
+<code>options</code> passed to the engine function; see
+<code><a href="knit-engines.html">knit_engines()</a></code>.</p>
+</td></tr>
+<tr><td><code>code</code></td>
+<td>
+<p>Source code of the chunk, to which the output hook <code>source</code>
+is applied, unless the chunk option <code>echo</code> is <code>FALSE</code>.</p>
+</td></tr>
+<tr><td><code>out</code></td>
+<td>
+<p>Text output from the engine, to which the hook <code>output</code> is
+applied, unless the chunk option <code>results</code> is <code>'hide'</code></p>
+</td></tr>
+<tr><td><code>extra</code></td>
+<td>
+<p>Any additional text output that you want to include.</p>
+</td></tr>
+</table>
+<h2 id="sec:details" class="unnumbered">Details</h2>
+<p>For expert users, an advanced usage of this function is
+<code>engine_output(options, out = LIST)</code> where <code>LIST</code> is a list that
+has the same structure as the output of <code>evaluate::evaluate()</code>. In this
+case, the arguments <code>code</code> and <code>extra</code> are ignored, and the list is
+passed to <code>knitr::sew()</code> to return a character vector of final output.
+</p>
+<h2 id="sec:value" class="unnumbered">Value</h2>
+<p>A character string generated from the source code and output using
+the appropriate output hooks.
+</p>
+<h2 id="sec:examples" class="unnumbered">Examples</h2>
+<pre><code class="language-r">library(knitr)
+engine_output(
+  opts_chunk$merge(list(engine = &quot;Rscript&quot;)), code = &quot;1 + 1&quot;, out = &quot;[1] 2&quot;
+)
+</code></pre>
+<pre><code>#&gt; [1] &quot;1 + 1\n## [1] 2\n&quot;
+#&gt; attr(,&quot;chunk_opts&quot;)
+#&gt; attr(,&quot;chunk_opts&quot;)$eval
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$echo
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$results
+#&gt; [1] &quot;markup&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$tidy
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$tidy.opts
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$collapse
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$prompt
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$comment
+#&gt; [1] &quot;##&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$highlight
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$size
+#&gt; [1] &quot;normalsize&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$background
+#&gt; [1] &quot;#F7F7F7&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$strip.white
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache.path
+#&gt; [1] &quot;cache/&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache.vars
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache.lazy
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$dependson
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$autodep
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache.rebuild
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.keep
+#&gt; [1] &quot;high&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.show
+#&gt; [1] &quot;asis&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.align
+#&gt; [1] &quot;default&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.path
+#&gt; [1] &quot;figure/&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$dev
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$dev.args
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$dpi
+#&gt; [1] 72
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.ext
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.width
+#&gt; [1] 7
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.height
+#&gt; [1] 7
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.env
+#&gt; [1] &quot;figure&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.cap
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.scap
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.note
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.lp
+#&gt; [1] &quot;fig:&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.subcap
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.pos
+#&gt; [1] &quot;&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$out.width
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$out.height
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$out.extra
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.retina
+#&gt; [1] 1
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$external
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$sanitize
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$interval
+#&gt; [1] 1
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$aniopts
+#&gt; [1] &quot;controls,loop&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$warning
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$error
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$message
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$render
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$compute
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$ref.label
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$child
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$engine
+#&gt; [1] &quot;Rscript&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$split
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$include
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$purl
+#&gt; [1] TRUE
+</code></pre>
+<pre><code class="language-r">engine_output(
+  opts_chunk$merge(list(echo = FALSE, engine = &quot;Rscript&quot;)),
+  code = &quot;1 + 1&quot;, out = &quot;[1] 2&quot;
+)
+</code></pre>
+<pre><code>#&gt; [1] &quot;## [1] 2\n&quot;
+#&gt; attr(,&quot;chunk_opts&quot;)
+#&gt; attr(,&quot;chunk_opts&quot;)$eval
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$echo
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$results
+#&gt; [1] &quot;markup&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$tidy
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$tidy.opts
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$collapse
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$prompt
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$comment
+#&gt; [1] &quot;##&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$highlight
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$size
+#&gt; [1] &quot;normalsize&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$background
+#&gt; [1] &quot;#F7F7F7&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$strip.white
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache.path
+#&gt; [1] &quot;cache/&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache.vars
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache.lazy
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$dependson
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$autodep
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache.rebuild
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.keep
+#&gt; [1] &quot;high&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.show
+#&gt; [1] &quot;asis&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.align
+#&gt; [1] &quot;default&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.path
+#&gt; [1] &quot;figure/&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$dev
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$dev.args
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$dpi
+#&gt; [1] 72
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.ext
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.width
+#&gt; [1] 7
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.height
+#&gt; [1] 7
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.env
+#&gt; [1] &quot;figure&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.cap
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.scap
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.note
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.lp
+#&gt; [1] &quot;fig:&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.subcap
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.pos
+#&gt; [1] &quot;&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$out.width
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$out.height
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$out.extra
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.retina
+#&gt; [1] 1
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$external
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$sanitize
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$interval
+#&gt; [1] 1
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$aniopts
+#&gt; [1] &quot;controls,loop&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$warning
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$error
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$message
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$render
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$compute
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$ref.label
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$child
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$engine
+#&gt; [1] &quot;Rscript&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$split
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$include
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$purl
+#&gt; [1] TRUE
+</code></pre>
+<pre><code class="language-r"># expert use only
+engine_output(
+  opts_chunk$merge(list(engine = &quot;python&quot;)),
+  out = list(structure(list(src = &quot;1 + 1&quot;), class = &quot;source&quot;), &quot;2&quot;)
+)
+</code></pre>
+<pre><code>#&gt; [1] &quot;1 + 1&quot;  &quot;## 2\n&quot;
+#&gt; attr(,&quot;chunk_opts&quot;)
+#&gt; attr(,&quot;chunk_opts&quot;)$eval
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$echo
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$results
+#&gt; [1] &quot;markup&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$tidy
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$tidy.opts
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$collapse
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$prompt
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$comment
+#&gt; [1] &quot;##&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$highlight
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$size
+#&gt; [1] &quot;normalsize&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$background
+#&gt; [1] &quot;#F7F7F7&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$strip.white
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache.path
+#&gt; [1] &quot;cache/&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache.vars
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache.lazy
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$dependson
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$autodep
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$cache.rebuild
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.keep
+#&gt; [1] &quot;high&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.show
+#&gt; [1] &quot;asis&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.align
+#&gt; [1] &quot;default&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.path
+#&gt; [1] &quot;figure/&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$dev
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$dev.args
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$dpi
+#&gt; [1] 72
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.ext
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.width
+#&gt; [1] 7
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.height
+#&gt; [1] 7
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.env
+#&gt; [1] &quot;figure&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.cap
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.scap
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.note
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.lp
+#&gt; [1] &quot;fig:&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.subcap
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.pos
+#&gt; [1] &quot;&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$out.width
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$out.height
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$out.extra
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$fig.retina
+#&gt; [1] 1
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$external
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$sanitize
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$interval
+#&gt; [1] 1
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$aniopts
+#&gt; [1] &quot;controls,loop&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$warning
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$error
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$message
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$render
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$compute
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$ref.label
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$child
+#&gt; NULL
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$engine
+#&gt; [1] &quot;python&quot;
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$split
+#&gt; [1] FALSE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$include
+#&gt; [1] TRUE
+#&gt; 
+#&gt; attr(,&quot;chunk_opts&quot;)$purl
+#&gt; [1] TRUE
+</code></pre>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/manual.min.css">
+
+</article>
+</main>
+<footer><div class="flex-col">
+<p>Developed by <a href="https://yihui.org">Yihui Xie</a></p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.31</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/link-functions.min.js" defer></script>
+</body>
+</html>

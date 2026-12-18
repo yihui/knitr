@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.0.31">
+<title>Load the cache database of a code chunk</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/prism-xcode.min.css">
+<meta name="function-index" content="../function-index.json">
+</head>
+<body>
+<nav class="site-nav"><p><a href="../index.html" class="brand">knitr</a> <small class="version">v1.52.5</small>
+<a href="../articles.html">Articles</a>
+<a href="../manual.html">Manual</a>
+<a href="../news.html">News</a>
+<a href="../playground/">Playground</a>
+<span class="site-tools">
+<a href="https://github.com/yihui/knitr/" title="GitHub repository"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6v-2c-1.7.4-2.1-.6-2.1-.6-.3-.6-.7-.8-.7-.8-.5-.4 0-.4 0-.4.6 0 .9.6.9.6.5.8 1.3.6 1.9.4.1-.4.3-.7.4-.8C4.5 11.8 3 11.3 3 8.8c0-.7.3-1.3.7-1.8-.1-.2-.3-.9.1-1.8 0 0 .6-.2 1.8.7a6 6 0 0 1 4.8 0c1.2-.9 1.8-.7 1.8-.7.4.9.2 1.6.1 1.8.4.5.7 1.1.7 1.8 0 2.5-1.5 3-2.9 3.2.3.2.5.7.5 1.3v2.3A8 8 0 0 0 8 0"/></svg></a>
+</span></p></nav>
+<header class="frontmatter">
+<div class="title"><h1>Load the cache database of a code chunk</h1></div>
+
+
+
+</header>
+<main>
+<article class="">
+<nav id="TOC" class="side side-left">
+<ul>
+<li><a href="#sec:description">Description</a></li>
+<li><a href="#sec:usage">Usage</a></li>
+<li><a href="#sec:arguments">Arguments</a></li>
+<li><a href="#sec:value">Value</a></li>
+<li><a href="#sec:note">Note</a></li>
+<li><a href="#sec:references">References</a></li>
+</ul>
+</nav>
+<h2 id="sec:description" class="unnumbered">Description</h2>
+<p>If a code chunk has turned on the chunk option <code>cache = TRUE</code>, a cache
+database will be established after the document is compiled. You can use this
+function to manually load the database anywhere in the document (even before
+the code chunk). This makes it possible to use objects created later in the
+document earlier, e.g. in an inline R expression before the cached code
+chunk, which is normally not possible because <span class="pkg">knitr</span> compiles the
+document in a linear fashion, and objects created later cannot be used before
+they are created.
+</p>
+<h2 id="sec:usage" class="unnumbered">Usage</h2>
+<pre><code class="language-r">load_cache(
+  label,
+  object,
+  notfound = "NOT AVAILABLE",
+  path = opts_chunk$get("cache.path"),
+  dir = opts_knit$get("output.dir"),
+  envir = NULL,
+  lazy = TRUE
+)</code></pre>
+<h2 id="sec:arguments" class="unnumbered">Arguments</h2>
+<table class="desc-table" role = "presentation">
+<tr><td><code>label</code></td>
+<td>
+<p>The chunk label of the code chunk that has a cache database.</p>
+</td></tr>
+<tr><td><code>object</code></td>
+<td>
+<p>The name of the object to be fetched from the database. If it
+is missing, <code>NULL</code> is returned).</p>
+</td></tr>
+<tr><td><code>notfound</code></td>
+<td>
+<p>A value to use when the <code>object</code> cannot be found.</p>
+</td></tr>
+<tr><td><code>path</code></td>
+<td>
+<p>Path of the cache database (normally set in the global chunk
+option <code>cache.path</code>).</p>
+</td></tr>
+<tr><td><code>dir</code></td>
+<td>
+<p>Path to use as the working directory. Defaults to the output
+directory if run inside a <span class="pkg">knitr</span> context and to the current working
+directory otherwise. Any relative <code>path</code> is defined from <code>dir</code>.</p>
+</td></tr>
+<tr><td><code>envir</code></td>
+<td>
+<p>Environment to use for cache loading, into which all objects in
+the cache for the specified chunk (not just that in <code>object</code>) will be
+loaded. Defaults to the value in <code><a href="knit-global.html">knit_global()</a></code>.</p>
+</td></tr>
+<tr><td><code>lazy</code></td>
+<td>
+<p>Whether to <code><a href="https://rdrr.io/r/base/lazyload.html">lazyLoad()</a></code> the cache database (depending
+on the chunk option <code>cache.lazy = TRUE</code> or <code>FALSE</code> of that code
+chunk).</p>
+</td></tr>
+</table>
+<h2 id="sec:value" class="unnumbered">Value</h2>
+<p>Invisible <code>NULL</code> when <code>object</code> is not specified (the cache
+database will be loaded as a side effect), otherwise the value of the
+object if found.
+</p>
+<h2 id="sec:note" class="unnumbered">Note</h2>
+<p>Apparently this function loads the value of the object from the
+<em>previous</em> run of the document, which may be problematic when the
+value of the object becomes different the next time the document is
+compiled. Normally you must compile the document twice to make sure the
+cache database is created, and the object can be read from it. Please use
+this function with caution.
+</p>
+<h2 id="sec:references" class="unnumbered">References</h2>
+<p>See the example #114 at
+<a href="https://github.com/yihui/knitr-examples">https://github.com/yihui/knitr-examples</a>.
+</p>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/manual.min.css">
+
+</article>
+</main>
+<footer><div class="flex-col">
+<p>Developed by <a href="https://yihui.org">Yihui Xie</a></p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.31</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/link-functions.min.js" defer></script>
+</body>
+</html>
