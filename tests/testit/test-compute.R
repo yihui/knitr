@@ -88,9 +88,10 @@ assert('non-NULL compute values reach the executor unchanged', {
 
 assert('a tagged chunk with no registered executor errors informatively', {
   options(compute.executor = NULL)
-  e = tryCatch(knit_md(c("```{r}", "#| compute: true", "1 + 1", "```")), error = identity)
-  (inherits(e, 'error'))
-  (has_match(e$message, I('requires a registered executor')))
+  (has_error(
+    knit_md(c("```{r}", "#| compute: true", "1 + 1", "```")),
+    'requires a registered executor'
+  ))
 })
 
 if (loadable('ggplot2')) assert('automatic fig.alt survives a routed chunk', {
@@ -156,12 +157,10 @@ if (requireNamespace('mirai', quietly = TRUE)) {
   })
 
   assert('a routed error: false chunk aborts the render', {
-    e = tryCatch(
+    (has_error(
       knit_md(c("```{r}", "#| compute: true", "#| error: false", "stop('boom')", "```")),
-      error = identity
-    )
-    (inherits(e, 'error'))
-    (has_match(e$message, I('boom')))
+      'boom'
+    ))
   })
 
   options(compute.executor = NULL)
