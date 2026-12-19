@@ -7,7 +7,7 @@ title: R Markdown with the Docco Linear Style
 %\VignetteIndexEntry{R Markdown with the Docco Linear Style}
 -->
 
-This is an example of Markdown vignettes using the [Docco style](http://ashkenas.com/docco/).
+This is an example of Markdown vignettes using the [Docco style](https://ashkenas.com/docco/).
 
 ## Docco
 

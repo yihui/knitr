@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="generator" content="litedown 1.0.31">
+<meta name="generator" content="litedown 1.1.1">
 <title>News</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/default.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/article.min.css">
@@ -2252,7 +2252,7 @@ plot(cars)
 <p>when a table only has one column, <code>kable()</code> does not work in R Markdown documents (thanks, <a href="https://github.com/expersso">@expersso</a>, <a href="https://github.com/yihui/printr/issues/31">https://github.com/yihui/printr/issues/31</a>)</p>
 </li>
 <li>
-<p><code>message(..., appendLF = FALSE)</code> does not work (thanks, Anastasius, <a href="http://stackoverflow.com/q/44059508/559676">http://stackoverflow.com/q/44059508/559676</a>)</p>
+<p><code>message(..., appendLF = FALSE)</code> does not work (thanks, Anastasius, <a href="https://stackoverflow.com/q/44059508/559676">https://stackoverflow.com/q/44059508/559676</a>)</p>
 </li>
 <li>
 <p><code>hook_optipng()</code> does not work correctly when a code chunk does not contain any R-generated plots (thanks, @@zevross-spatial, <a href="https://github.com/yihui/knitr/issues/1404">#1404</a>)</p>
@@ -2313,7 +2313,7 @@ plot(cars)
 <p>the output file of <code>write_bib()</code> is now encoded in UTF-8 (thanks, <a href="https://github.com/arnyeinstein">@arnyeinstein</a>, <a href="https://github.com/yihui/knitr/issues/1374">#1374</a>)</p>
 </li>
 <li>
-<p>the <code>&lt;embed&gt;</code> tag should be used instead of <code>&lt;img&gt;</code> for PDF images in HTML output (thanks, Daijiang Li, <a href="http://stackoverflow.com/q/43549930/559676">http://stackoverflow.com/q/43549930/559676</a>)</p>
+<p>the <code>&lt;embed&gt;</code> tag should be used instead of <code>&lt;img&gt;</code> for PDF images in HTML output (thanks, Daijiang Li, <a href="https://stackoverflow.com/q/43549930/559676">https://stackoverflow.com/q/43549930/559676</a>)</p>
 </li>
 </ul>
 <h2 id="sec:knitr-1-15-1" class="unnumbered">knitr 1.15.1</h2>
@@ -2506,7 +2506,7 @@ plot(cars)
 <p><code>include_graphics()</code> did not work in inline R expressions (thanks, <a href="https://github.com/WastlM">@WastlM</a>, <a href="https://github.com/yihui/knitr/issues/1166">#1166</a>)</p>
 </li>
 <li>
-<p>the <code>cex</code> parameter was not correctly restored in the case of <code>opts_knit$set(global.par = TRUE)</code> (<a href="http://stackoverflow.com/q/35606445/559676">http://stackoverflow.com/q/35606445/559676</a>)</p>
+<p>the <code>cex</code> parameter was not correctly restored in the case of <code>opts_knit$set(global.par = TRUE)</code> (<a href="https://stackoverflow.com/q/35606445/559676">https://stackoverflow.com/q/35606445/559676</a>)</p>
 </li>
 <li>
 <p>for Rnw documents, when there are two instances of <code>\documentclass{}</code>, <strong>knitr</strong> might mistakenly treat the second instance as the actual command to declare the document class (thanks, <a href="https://github.com/yihui/knitr/issues/1180">#1180</a>, <a href="https://github.com/ekstroem">@ekstroem</a>)</p>
@@ -2706,7 +2706,7 @@ plot(cars)
 <p>fixed <a href="https://github.com/yihui/knitr/issues/942">#942</a>: the package option <code>opts_knit$get('base.dir')</code> does not work when the chunk option <code>opts_chunk$get('fig.path')</code> contains a directory (thanks, <a href="https://github.com/daattali">@daattali</a> and <a href="https://github.com/cheebingloh">@cheebingloh</a>)</p>
 </li>
 <li>
-<p>fixed the bug reported at <a href="http://stackoverflow.com/q/28954647/559676">http://stackoverflow.com/q/28954647/559676</a> (<code>dev = 'png'</code> failed to work with <strong>rmarkdown</strong> when the output format is <code>pdf_document</code>)</p>
+<p>fixed the bug reported at <a href="https://stackoverflow.com/q/28954647/559676">https://stackoverflow.com/q/28954647/559676</a> (<code>dev = 'png'</code> failed to work with <strong>rmarkdown</strong> when the output format is <code>pdf_document</code>)</p>
 </li>
 </ul>
 <h2 id="sec:knitr-1-9" class="unnumbered">knitr 1.9</h2>
@@ -2722,7 +2722,7 @@ plot(cars)
 <p><code>knit2wp()</code> can update an existing post or create a page now (thanks, <a href="https://github.com/jaredlander">@jaredlander</a>, <a href="https://github.com/yihui/knitr/issues/916">#916</a>, <a href="https://github.com/yihui/knitr/issues/917">#917</a>)</p>
 </li>
 <li>
-<p>added an engine <code>stan</code> to support <a href="https://mc-stan.org/">Stan</a> through the <strong>rstan</strong> package; see <a href="http://rpubs.com/jrnold/knitr-stan">http://rpubs.com/jrnold/knitr-stan</a> for an example (thanks, <a href="https://github.com/jrnold">@jrnold</a>, <a href="https://github.com/yihui/knitr/issues/903">#903</a>)</p>
+<p>added an engine <code>stan</code> to support <a href="https://mc-stan.org/">Stan</a> through the <strong>rstan</strong> package (thanks, <a href="https://github.com/jrnold">@jrnold</a>, <a href="https://github.com/yihui/knitr/issues/903">#903</a>)</p>
 </li>
 <li>
 <p>for the <code>tikz</code> engine, the path to the <code>convert</code> utility of ImageMagick can be specified via the chunk option <code>engine.opts</code>, e.g. <code>engine.opts = list(convert = 'path/to/convert')</code> (thanks, <a href="https://github.com/mienkoja">@mienkoja</a>, <a href="https://github.com/yihui/knitr/issues/897">#897</a>)</p>
@@ -2813,7 +2813,7 @@ plot(cars)
 <p>fixed <a href="https://github.com/yihui/knitr/issues/654">#654</a>: sub figures were not aligned correctly in LaTeX when the chunk option <code>fig.align</code> was specified (thanks, <a href="https://github.com/lionandoil">@lionandoil</a>)</p>
 </li>
 <li>
-<p>the vignette engine <code>knitr::rmarkdown_notangle</code> did not really work (thanks, <a href="https://github.com/bbolker">@bbolker</a>, <a href="http://stackoverflow.com/q/26726388/559676">http://stackoverflow.com/q/26726388/559676</a>)</p>
+<p>the vignette engine <code>knitr::rmarkdown_notangle</code> did not really work (thanks, <a href="https://github.com/bbolker">@bbolker</a>, <a href="https://stackoverflow.com/q/26726388/559676">https://stackoverflow.com/q/26726388/559676</a>)</p>
 </li>
 </ul>
 <h2 id="sec:knitr-1-7" class="unnumbered">knitr 1.7</h2>
@@ -2844,7 +2844,7 @@ plot(cars)
 <p>language engines also write error messages (if there are any) in the output now (thanks, Fabian Hirschmann, <a href="https://github.com/yihui/knitr/issues/789">#789</a>)</p>
 </li>
 <li>
-<p>added the <code>envir</code> argument to <code>knit_child()</code> so that users can specify a different environment to evaluate the child documents (thanks, Stéphane Laurent, <a href="http://stackoverflow.com/q/24009622/559676">http://stackoverflow.com/q/24009622/559676</a>)</p>
+<p>added the <code>envir</code> argument to <code>knit_child()</code> so that users can specify a different environment to evaluate the child documents (thanks, Stéphane Laurent, <a href="https://stackoverflow.com/q/24009622/559676">https://stackoverflow.com/q/24009622/559676</a>)</p>
 </li>
 <li>
 <p>for <code>set_parent()</code>, the lines in the parent document that start with <code>\bibliography</code> are matched and inserted in the child document so LaTeX bibliography also works for the child document (thanks, Mark Heckmann, <a href="https://github.com/yihui/knitr/issues/819">#819</a>)</p>
@@ -2901,7 +2901,7 @@ plot(cars)
 <p>when the chunk option <code>results = 'hold'</code>, the text output blocks will be collapsed into a single block (thanks, Gavin Simpson, <a href="https://github.com/yihui/knitr/issues/798">#798</a>)</p>
 </li>
 <li>
-<p>the video format for animations (when the chunk option <code>fig.show='animate'</code>) was changed from OGG to WebM (<a href="http://www.webmproject.org">http://www.webmproject.org</a>), which has many benefits over other formats, especially for the web (thanks, <a href="https://github.com/gaorongchao">@gaorongchao</a>, <a href="https://github.com/yihui/knitr/issues/641">#641</a>)</p>
+<p>the video format for animations (when the chunk option <code>fig.show='animate'</code>) was changed from OGG to WebM (<a href="https://www.webmproject.org">https://www.webmproject.org</a>), which has many benefits over other formats, especially for the web (thanks, <a href="https://github.com/gaorongchao">@gaorongchao</a>, <a href="https://github.com/yihui/knitr/issues/641">#641</a>)</p>
 </li>
 <li>
 <p>the YAML metadata in Markdown child documents will be ignored (only the metadata in the top parent document is preserved)</p>
@@ -2920,7 +2920,7 @@ plot(cars)
 <h3 id="sec:new-features_43" class="unnumbered">NEW FEATURES</h3>
 <ul>
 <li>
-<p>added Textile (<a href="http://txstyle.org">http://txstyle.org</a>) support thanks to Richard Cotton; see the example 105 at <a href="https://github.com/yihui/knitr-examples">https://github.com/yihui/knitr-examples</a> (<a href="https://github.com/yihui/knitr/issues/623">#623</a>)</p>
+<p>added Textile support thanks to Richard Cotton; see the example 105 at <a href="https://github.com/yihui/knitr-examples">https://github.com/yihui/knitr-examples</a> (<a href="https://github.com/yihui/knitr/issues/623">#623</a>)</p>
 </li>
 <li>
 <p>added an argument <code>inline</code> to <code>spin()</code> so that some R code (by default, code of the form <code>{{code}}</code>) can be treated as inline expressions (thanks, Kirill Müller, <a href="https://github.com/yihui/knitr/issues/620">#620</a>)</p>
@@ -3019,7 +3019,7 @@ plot(cars)
 <p>added two read-only chunk options <code>out.width.px</code> and <code>out.height.px</code>, which are the numbers of pixels calculated from <code>fig.width</code> and <code>fig.height</code> (which have units in inches), respectively, and the chunk options <code>out.width</code> and <code>out.height</code> can override the calculated natural size</p>
 </li>
 <li>
-<p>added a new argument <code>encoding</code> to the <code>pandoc()</code> function to specify the character encoding of the input file(s) (fixed the problem <a href="http://stackoverflow.com/q/22198832/559676">http://stackoverflow.com/q/22198832/559676</a>)</p>
+<p>added a new argument <code>encoding</code> to the <code>pandoc()</code> function to specify the character encoding of the input file(s) (fixed the problem <a href="https://stackoverflow.com/q/22198832/559676">https://stackoverflow.com/q/22198832/559676</a>)</p>
 </li>
 </ul>
 <h3 id="sec:bug-fixes_47" class="unnumbered">BUG FIXES</h3>
@@ -3031,7 +3031,7 @@ plot(cars)
 <p>fixed a bug for dep_auto() that may occur if old cache files generated from previous versions of knitr are used (thanks, Jeffrey Racine)</p>
 </li>
 <li>
-<p>fixed the bug reported at <a href="http://stackoverflow.com/q/19166724/559676">http://stackoverflow.com/q/19166724/559676</a>: the inline hook did not work well with non-numeric values, e.g. Date (thanks, Waldir Leoncio)</p>
+<p>fixed the bug reported at <a href="https://stackoverflow.com/q/19166724/559676">https://stackoverflow.com/q/19166724/559676</a>: the inline hook did not work well with non-numeric values, e.g. Date (thanks, Waldir Leoncio)</p>
 </li>
 <li>
 <p>infinity is formatted as a symbol in inline LaTeX and HTML modes (thanks, Kirill Müller, <a href="https://github.com/yihui/knitr/issues/629">#629</a>)</p>
@@ -3052,7 +3052,7 @@ plot(cars)
 <p>for Markdown/reST tables, <code>kable()</code> should make sure there are at least one empty line before the table output (thanks, <a href="https://github.com/talexand">@talexand</a>, <a href="https://github.com/yihui/knitr/issues/705">#705</a>)</p>
 </li>
 <li>
-<p>fixed a bug related to child documents – chunk options passed from a parent document may not be restored after the child document exits (thanks, Frank Harrell, <a href="http://bit.ly/17yitsD">http://bit.ly/17yitsD</a>)</p>
+<p>fixed a bug related to child documents – chunk options passed from a parent document may not be restored after the child document exits (thanks, Frank Harrell, <a href="https://groups.google.com/g/knitr/c/ZBE8Ogy5udg">https://groups.google.com/g/knitr/c/ZBE8Ogy5udg</a>)</p>
 </li>
 <li>
 <p>fixed a bug for <code>hook_rgl()</code> when the chunk option <code>dev</code> is a vector of length greater than one (thanks, Ashley Manton, <a href="https://github.com/yihui/knitr/issues/703">#703</a>)</p>
@@ -3097,10 +3097,10 @@ plot(cars)
 <p>numbers containing characters other than digits 0-9, periods or commas are formatted as math in inline LaTeX, for negative numbers, infinity symbol, corner cases such as <code>10^{n}</code>, … (thanks, Jeffrey Racine and Kirill Müller, <a href="https://github.com/yihui/knitr/issues/635">#635</a>)</p>
 </li>
 <li>
-<p>the column name <code>id</code> for row names in the <code>kable()</code> output is removed when the output format is Markdown (thanks, Artem Klevtsov, <a href="http://stackoverflow.com/q/19875529/559676">http://stackoverflow.com/q/19875529/559676</a>)</p>
+<p>the column name <code>id</code> for row names in the <code>kable()</code> output is removed when the output format is Markdown (thanks, Artem Klevtsov, <a href="https://stackoverflow.com/q/19875529/559676">https://stackoverflow.com/q/19875529/559676</a>)</p>
 </li>
 <li>
-<p>for R Markdown, special characters in figure filenames are no longer replaced by <code>_</code>, since RStudio v0.98.490 has fixed the base64 encoding bug; please upgrade RStudio to the latest version: <a href="http://www.rstudio.com/ide/download/">http://www.rstudio.com/ide/download/</a></p>
+<p>for R Markdown, special characters in figure filenames are no longer replaced by <code>_</code>, since RStudio v0.98.490 has fixed the base64 encoding bug; please upgrade RStudio to the latest version</p>
 </li>
 <li>
 <p>the <code>tikzMetricsDictionary</code> option (for the <strong>tikzDevice</strong> package) is no longer overridden if it has already been set in <code>options()</code> (thanks, <a href="https://github.com/rmatev">@rmatev</a>, <a href="https://github.com/yihui/knitr/issues/708">#708</a>)</p>
@@ -3128,13 +3128,13 @@ plot(cars)
 <p>code changes in chunks should invalidate the cache when the chunk option <code>cache &lt; 3</code>; fixed by <a href="https://github.com/knokknok">@knokknok</a> in <a href="https://github.com/yihui/knitr/issues/587">#587</a></p>
 </li>
 <li>
-<p>fixed the bug reported at <a href="http://stackoverflow.com/q/18302179/559676">http://stackoverflow.com/q/18302179/559676</a>; before evaluating inline R code, the chunk options <code>eval</code> must be evaluated to a logical value</p>
+<p>fixed the bug reported at <a href="https://stackoverflow.com/q/18302179/559676">https://stackoverflow.com/q/18302179/559676</a>; before evaluating inline R code, the chunk options <code>eval</code> must be evaluated to a logical value</p>
 </li>
 <li>
-<p>fixed the bug reported at <a href="http://stackoverflow.com/q/18544045/559676">http://stackoverflow.com/q/18544045/559676</a>; read_chunk() no longer excludes code without chunk headers, so stitch() will include all the code as expected</p>
+<p>fixed the bug reported at <a href="https://stackoverflow.com/q/18544045/559676">https://stackoverflow.com/q/18544045/559676</a>; read_chunk() no longer excludes code without chunk headers, so stitch() will include all the code as expected</p>
 </li>
 <li>
-<p>fixed the bug reported under <a href="http://stackoverflow.com/a/18541083/559676">http://stackoverflow.com/a/18541083/559676</a>; now <code>\ensuremath{}</code> can be correctly applied to numbers of the form <code>10^{-n}</code></p>
+<p>fixed the bug reported under <a href="https://stackoverflow.com/a/18541083/559676">https://stackoverflow.com/a/18541083/559676</a>; now <code>\ensuremath{}</code> can be correctly applied to numbers of the form <code>10^{-n}</code></p>
 </li>
 <li>
 <p>fixes a regression bug reported by Graham Williams: <a href="https://groups.google.com/forum/#!topic/knitr/_I5rlo9tOeA">https://groups.google.com/forum/#!topic/knitr/_I5rlo9tOeA</a> the global chunk options set in child documents are no longer restored</p>
@@ -3143,7 +3143,7 @@ plot(cars)
 <p>fixed <a href="https://github.com/yihui/knitr/issues/604">#604</a>: <code>kable()</code> did not work on data frames/matrices of one row (thanks, Kevin Ushey)</p>
 </li>
 <li>
-<p>fixes the bug reported at <a href="http://stackoverflow.com/q/18992260/559676">http://stackoverflow.com/q/18992260/559676</a>; <code>render_jekyll('prettify')</code> should have pasted the source code lines into one character string</p>
+<p>fixes the bug reported at <a href="https://stackoverflow.com/q/18992260/559676">https://stackoverflow.com/q/18992260/559676</a>; <code>render_jekyll('prettify')</code> should have pasted the source code lines into one character string</p>
 </li>
 </ul>
 <h3 id="sec:major-changes_37" class="unnumbered">MAJOR CHANGES</h3>
@@ -3182,19 +3182,19 @@ plot(cars)
 <p>the cache system is more granular now: instead of the binary option <code>cache = TRUE / FALSE</code>, we can specify <code>cache = 0, 1, 2, 3</code> (<code>TRUE</code> indicates 3, and <code>FALSE</code> indicates 0; for 1 and 2, see the documentation for <code>cache</code>: <a href="https://yihui.org/knitr/options">https://yihui.org/knitr/options</a>); this means we may change the chunk options involved only with output rendering (e.g. from <code>echo = TRUE</code> to <code>FALSE</code>, or set <code>fig.cap = 'a new caption'</code>) without breaking the cache (thanks, Jeroen Ooms, Clark Kogan, and Roman Lustrik, <a href="https://github.com/yihui/knitr/issues/396">#396</a>, <a href="https://github.com/yihui/knitr/issues/536">#536</a>)</p>
 </li>
 <li>
-<p>added two new vignette engines called <code>docco_linear</code> and <code>docco_classic</code> using the Docco styles (<a href="http://jashkenas.github.io/docco/">http://jashkenas.github.io/docco/</a>); see <code>browseVignettes(package = 'knitr')</code> for examples</p>
+<p>added two new vignette engines called <code>docco_linear</code> and <code>docco_classic</code> using the Docco styles (<a href="https://ashkenas.com/docco/">https://ashkenas.com/docco/</a>); see <code>browseVignettes(package = 'knitr')</code> for examples</p>
 </li>
 <li>
 <p>added a function <code>rocco()</code> to compile R Markdown documents to HTML using the classic Docco style, i.e. a two-column layout, with text on the left and code on the right (thanks, Weicheng Zhu, <a href="https://github.com/yihui/knitr/issues/577">#577</a>)</p>
 </li>
 <li>
-<p>added an argument <code>comment</code> in <code>spin()</code> to specify comment lines that will be ignored by <code>spin()</code>; by default, the block comment <code>/* comment */</code> is recognized; thanks, Bryan Hanson <a href="http://stackoverflow.com/q/17664401/559676">http://stackoverflow.com/q/17664401/559676</a></p>
+<p>added an argument <code>comment</code> in <code>spin()</code> to specify comment lines that will be ignored by <code>spin()</code>; by default, the block comment <code>/* comment */</code> is recognized; thanks, Bryan Hanson <a href="https://stackoverflow.com/q/17664401/559676">https://stackoverflow.com/q/17664401/559676</a></p>
 </li>
 <li>
 <p>it is possible to set package options prior to loading the <strong>knitr</strong> package now: for a package option <code>foo</code>, we can set <code>options(knitr.foo = value)</code> so that <strong>knitr</strong> will <code>opts_knit$set(foo = value)</code> when calling <code>knit()</code>; see <code>?opts_knit</code> for details (thanks, Zhiguang Zhao)</p>
 </li>
 <li>
-<p>added a new argument <code>ext</code> to the <code>pandoc()</code> function so that users can manually specify the output filename extensions (thanks, Baptiste, <a href="http://stackoverflow.com/q/17710249/559676">http://stackoverflow.com/q/17710249/559676</a>)</p>
+<p>added a new argument <code>ext</code> to the <code>pandoc()</code> function so that users can manually specify the output filename extensions (thanks, Baptiste, <a href="https://stackoverflow.com/q/17710249/559676">https://stackoverflow.com/q/17710249/559676</a>)</p>
 </li>
 <li>
 <p>for LaTeX and HTML output, syntax highlighting can be done for languages besides R (e.g. Python, Perl, …); this is achieved by <code>highr::hi_andre()</code>, so Andre Simon’s Highlight must be installed, otherwise <strong>knitr</strong> will fall back to verbatim output for source code; see <a href="https://github.com/yihui/knitr-examples/blob/master/098-highlight-python.Rnw">https://github.com/yihui/knitr-examples/blob/master/098-highlight-python.Rnw</a> for an example (<a href="https://github.com/yihui/knitr/issues/495">#495</a>)</p>
@@ -3229,7 +3229,7 @@ plot(cars)
 </ul>
 <h3 id="sec:bug-fixes_49" class="unnumbered">BUG FIXES</h3>
 <ul>
-<li>in LaTeX output, the double quotes <code>&quot;</code> in the messages, errors, and warnings are replaced by <code>&quot;{}</code> because they might cause trouble to babel: <a href="http://stackoverflow.com/q/18125539/559676">http://stackoverflow.com/q/18125539/559676</a> (thanks, Thierry)</li>
+<li>in LaTeX output, the double quotes <code>&quot;</code> in the messages, errors, and warnings are replaced by <code>&quot;{}</code> because they might cause trouble to babel: <a href="https://stackoverflow.com/q/18125539/559676">https://stackoverflow.com/q/18125539/559676</a> (thanks, Thierry)</li>
 </ul>
 <h2 id="sec:knitr-1-3" class="unnumbered">knitr 1.3</h2>
 <h3 id="sec:new-features_46" class="unnumbered">NEW FEATURES</h3>
@@ -3259,7 +3259,7 @@ plot(cars)
 <p>added a quick and dirty <code>c</code> engine (via <code>R CMD SHLIB</code>); see <a href="https://github.com/yihui/knitr-examples/blob/master/090-engine-c.Rmd">https://github.com/yihui/knitr-examples/blob/master/090-engine-c.Rmd</a> for an example</p>
 </li>
 <li>
-<p>added a new engine <code>asy</code> for Asymptote, a vector graphics language (<a href="http://asymptote.sourceforge.net">http://asymptote.sourceforge.net</a>); see examples 093 at <a href="https://github.com/yihui/knitr-examples">https://github.com/yihui/knitr-examples</a> (thanks, Thibaut Lamadon, <a href="https://github.com/yihui/knitr/issues/559">#559</a>)</p>
+<p>added a new engine <code>asy</code> for Asymptote, a vector graphics language (<a href="https://asymptote.sourceforge.io">https://asymptote.sourceforge.io</a>); see examples 093 at <a href="https://github.com/yihui/knitr-examples">https://github.com/yihui/knitr-examples</a> (thanks, Thibaut Lamadon, <a href="https://github.com/yihui/knitr/issues/559">#559</a>)</p>
 </li>
 <li>
 <p>added a new engine <code>cat</code> to write the content of a code chunk to a file; see the example 095 at <a href="https://github.com/yihui/knitr-examples">https://github.com/yihui/knitr-examples</a> (thanks, Stephen Eglen)</p>
@@ -3274,10 +3274,10 @@ plot(cars)
 <p>the argument <code>format</code> in the <code>pandoc()</code> function was vectorized, e.g. we can call <code>pandoc(input, format = c('html', 'latex'))</code> and the input file will be converted to HTML and LaTeX, respectively (<a href="https://github.com/yihui/knitr/issues/547">#547</a>, thanks, Jeroen Ooms)</p>
 </li>
 <li>
-<p>added an argument <code>options</code> to <code>knit_child()</code> to set global chunk options for child documents; if a parent chunk calls a child document (via the <code>child</code> option), the chunk options of the parent chunk will be used as global options for the child document, e.g. for <code>&lt;&lt;foo, child='bar.Rnw', fig.path='figure/foo-'&gt;&gt;=</code>, the figure path prefix will be <code>figure/foo-</code> in <code>bar.Rnw</code>; see <a href="http://stackoverflow.com/q/17514055/559676">http://stackoverflow.com/q/17514055/559676</a> for an application</p>
+<p>added an argument <code>options</code> to <code>knit_child()</code> to set global chunk options for child documents; if a parent chunk calls a child document (via the <code>child</code> option), the chunk options of the parent chunk will be used as global options for the child document, e.g. for <code>&lt;&lt;foo, child='bar.Rnw', fig.path='figure/foo-'&gt;&gt;=</code>, the figure path prefix will be <code>figure/foo-</code> in <code>bar.Rnw</code>; see <a href="https://stackoverflow.com/q/17514055/559676">https://stackoverflow.com/q/17514055/559676</a> for an application</p>
 </li>
 <li>
-<p><code>eclipse_theme()</code> works with font weight (bold) and font style (italic) now when parsing themes from <a href="http://eclipsecolorthemes.org">http://eclipsecolorthemes.org</a></p>
+<p><code>eclipse_theme()</code> works with font weight (bold) and font style (italic) now when parsing themes from eclipsecolorthemes.org</p>
 </li>
 <li>
 <p>added two package options <code>latex.options.graphicx</code> and <code>latex.options.color</code> to allow customization of LaTeX package options, e.g. <code>opts_knit$set(latex.options.color = 'monochrome')</code> generates <code>\usepackage[monochrome]{color}</code> in the LaTeX output (<a href="https://github.com/yihui/knitr/issues/546">#546</a>)</p>
@@ -3292,10 +3292,10 @@ plot(cars)
 <h3 id="sec:bug-fixes_50" class="unnumbered">BUG FIXES</h3>
 <ul>
 <li>
-<p>fixed <a href="https://github.com/yihui/knitr/issues/502">#502</a>: using <code>layout()</code> and <code>par()</code> at the same time under R 3.0.0 may lead to a corrupt plot (thanks, Hong Xu <a href="http://tex.stackexchange.com/q/108335/9128">http://tex.stackexchange.com/q/108335/9128</a>)</p>
+<p>fixed <a href="https://github.com/yihui/knitr/issues/502">#502</a>: using <code>layout()</code> and <code>par()</code> at the same time under R 3.0.0 may lead to a corrupt plot (thanks, Hong Xu <a href="https://tex.stackexchange.com/q/108335/9128">https://tex.stackexchange.com/q/108335/9128</a>)</p>
 </li>
 <li>
-<p>fixed a bug in <code>pandoc()</code>: for single-lettered Pandoc arguments, the values are passed to them after spaces instead of equal signs (reported at <a href="http://stackoverflow.com/q/16569010/559676">http://stackoverflow.com/q/16569010/559676</a>)</p>
+<p>fixed a bug in <code>pandoc()</code>: for single-lettered Pandoc arguments, the values are passed to them after spaces instead of equal signs (reported at <a href="https://stackoverflow.com/q/16569010/559676">https://stackoverflow.com/q/16569010/559676</a>)</p>
 </li>
 <li>
 <p>fixed <a href="https://github.com/yihui/knitr/issues/542">#542</a>: when a child document has a sub-child document and also uses <code>set_parent()</code>, the LaTeX header will be added to the wrong file (thanks, Johan Toloe)</p>
@@ -3307,7 +3307,7 @@ plot(cars)
 <p>fixed <a href="https://github.com/yihui/knitr/issues/537">#537</a>: misleading error message when the graphical device does not exist (thanks, Scott Kostyshak)</p>
 </li>
 <li>
-<p>fixed a bug in <code>hook_rgl()</code> reported at <a href="http://cos.name/cn/topic/110742">http://cos.name/cn/topic/110742</a> (incorrect LaTeX code when <code>fig.align='center'</code> and <code>fig.show='hold'</code>)</p>
+<p>fixed a bug in <code>hook_rgl()</code> reported at <a href="https://d.cosx.org/d/110742">https://d.cosx.org/d/110742</a> (incorrect LaTeX code when <code>fig.align='center'</code> and <code>fig.show='hold'</code>)</p>
 </li>
 <li>
 <p>fixed <a href="https://github.com/yihui/knitr/issues/565">#565</a>: added the <code>envir</code> argument to <code>spin()</code> so that the code is evaluated in the correct environment by default (thanks, <a href="https://github.com/GillesSanMartin">@GillesSanMartin</a>)</p>
@@ -3361,7 +3361,7 @@ plot(cars)
 </ul>
 <h3 id="sec:misc_1" class="unnumbered">MISC</h3>
 <ul>
-<li><strong>knitr</strong> becomes an affiliated project of FOAS (Foundation for Open Access Statistics): <a href="http://www.foastat.org/projects.html">http://www.foastat.org/projects.html</a></li>
+<li><strong>knitr</strong> becomes an affiliated project of FOAS (Foundation for Open Access Statistics): <a href="https://www.foastat.org">https://www.foastat.org</a></li>
 </ul>
 <h2 id="sec:knitr-1-2" class="unnumbered">knitr 1.2</h2>
 <h3 id="sec:new-features_47" class="unnumbered">NEW FEATURES</h3>
@@ -3385,7 +3385,7 @@ plot(cars)
 <p>a new chunk option <code>cache.vars</code> to manually specify which variables to save in the cache database; by default all newly created and modified variables are identified and saved, but in some cases, <strong>knitr</strong> may not be able to identify the modified variables, e.g. <code>DT[, foo:=value]</code> in <strong>data.table</strong> (we can set <code>cache.vars='DT'</code> to force <strong>knitr</strong> to save a copy of <code>DT</code>)</p>
 </li>
 <li>
-<p>added a new engine <code>Rscript</code> to run the R code in a new R session; see <a href="http://stackoverflow.com/q/15271406/559676">http://stackoverflow.com/q/15271406/559676</a> for an example</p>
+<p>added a new engine <code>Rscript</code> to run the R code in a new R session; see <a href="https://stackoverflow.com/q/15271406/559676">https://stackoverflow.com/q/15271406/559676</a> for an example</p>
 </li>
 <li>
 <p>the executable script <code>inst/bin/knit</code> can accept multiple input files now (e.g. <code>knit foo.Rnw bar.Rmd zzz.Rhtml</code>)</p>
@@ -3409,19 +3409,19 @@ plot(cars)
 <h3 id="sec:bug-fixes_51" class="unnumbered">BUG FIXES</h3>
 <ul>
 <li>
-<p>fixed the problem reported in <a href="http://stackoverflow.com/q/12448507/559676">http://stackoverflow.com/q/12448507/559676</a> now \usepackage{upquote} should appear after \usepackage{fontenc}, so single quotes in verbatim environments will no longer cause problems</p>
+<p>fixed the problem reported in <a href="https://stackoverflow.com/q/12448507/559676">https://stackoverflow.com/q/12448507/559676</a> now \usepackage{upquote} should appear after \usepackage{fontenc}, so single quotes in verbatim environments will no longer cause problems</p>
 </li>
 <li>
 <p>fixed <a href="https://github.com/yihui/knitr/issues/487">#487</a>: <code>stitch_rhtml()</code> and <code>stitch_rmd()</code> should not use the chunk option <code>out.width = '.6\\linewidth'</code> (thanks, Tal Galili)</p>
 </li>
 <li>
-<p>when the chunk option <code>engine</code> is not <code>R</code>, the code is also executed under the directory <code>opts_knit$get('root.dir')</code> (if specified); thanks, Winawer <a href="http://stackoverflow.com/q/15512545/559676">http://stackoverflow.com/q/15512545/559676</a></p>
+<p>when the chunk option <code>engine</code> is not <code>R</code>, the code is also executed under the directory <code>opts_knit$get('root.dir')</code> (if specified); thanks, Winawer <a href="https://stackoverflow.com/q/15512545/559676">https://stackoverflow.com/q/15512545/559676</a></p>
 </li>
 <li>
 <p><code>:</code> is permitted in <code>fig.path</code> now (<a href="https://github.com/yihui/knitr/issues/513">#513</a>) (thanks, Sebastian)</p>
 </li>
 <li>
-<p>fixed an encoding problem (<code>CP950</code>) for Hong Kong Windows users reported at <a href="http://bit.ly/16RQL5E">http://bit.ly/16RQL5E</a></p>
+<p>fixed an encoding problem (<code>CP950</code>) for Hong Kong Windows users</p>
 </li>
 </ul>
 <h3 id="sec:major-changes_40" class="unnumbered">MAJOR CHANGES</h3>
@@ -3452,7 +3452,7 @@ plot(cars)
 <h3 id="sec:documentation_1" class="unnumbered">DOCUMENTATION</h3>
 <ul>
 <li>
-<p>the <strong>knitr</strong> book is forthcoming: <a href="http://www.crcpress.com/product/isbn/9781482203530">http://www.crcpress.com/product/isbn/9781482203530</a> run <code>citation('knitr')</code> or <code>toBibtex(citation('knitr'))</code> in R to obtain the citation info</p>
+<p>the <strong>knitr</strong> book is forthcoming; run <code>citation('knitr')</code> or <code>toBibtex(citation('knitr'))</code> in R to obtain the citation info</p>
 </li>
 <li>
 <p>open <code>help(package = 'knitr', help_type = 'html')</code> to see the vignette examples (Rnw, R Markdown and R HTML)</p>
@@ -3480,7 +3480,7 @@ plot(cars)
 <p>a new function <code>knit2wp()</code> which compiles R Markdown documents and publishes the results to WordPress; see <a href="https://yihui.org/knitr/demo/wordpress/">https://yihui.org/knitr/demo/wordpress/</a> for details</p>
 </li>
 <li>
-<p>a new hook <code>hook_webgl()</code> which writes the WebGL code of an <strong>rgl</strong> scene into the output using <code>rgl::writeWebGL()</code> so we can reproduce a 3D plot in the browser (thanks, Stephane Laurent <a href="http://stackoverflow.com/q/14879210/559676">http://stackoverflow.com/q/14879210/559676</a>)</p>
+<p>a new hook <code>hook_webgl()</code> which writes the WebGL code of an <strong>rgl</strong> scene into the output using <code>rgl::writeWebGL()</code> so we can reproduce a 3D plot in the browser (thanks, Stephane Laurent <a href="https://stackoverflow.com/q/14879210/559676">https://stackoverflow.com/q/14879210/559676</a>)</p>
 </li>
 </ul>
 <h3 id="sec:bug-fixes_52" class="unnumbered">BUG FIXES</h3>
@@ -3489,10 +3489,10 @@ plot(cars)
 <p>fixed <a href="https://github.com/yihui/knitr/issues/465">#465</a>: when <code>eval=FALSE</code> and <code>echo</code> is numeric, the code was incorrectly filtered by the indices in <code>echo</code> (thanks, <a href="https://github.com/ateucher">@ateucher</a>)</p>
 </li>
 <li>
-<p><code>&gt;</code> was not allowed in HTML inline code expressions (<a href="http://stackoverflow.com/q/14360296/559676">http://stackoverflow.com/q/14360296/559676</a>); now the regular expression works correctly to look for <code>--&gt;</code> instead of <code>&gt;</code></p>
+<p><code>&gt;</code> was not allowed in HTML inline code expressions (<a href="https://stackoverflow.com/q/14360296/559676">https://stackoverflow.com/q/14360296/559676</a>); now the regular expression works correctly to look for <code>--&gt;</code> instead of <code>&gt;</code></p>
 </li>
 <li>
-<p><code>set_parent()</code> should not print <code>NULL</code> in the child document: <a href="http://stackoverflow.com/q/14487718/559676">http://stackoverflow.com/q/14487718/559676</a> (thanks, Thomas Holz)</p>
+<p><code>set_parent()</code> should not print <code>NULL</code> in the child document: <a href="https://stackoverflow.com/q/14487718/559676">https://stackoverflow.com/q/14487718/559676</a> (thanks, Thomas Holz)</p>
 </li>
 <li>
 <p>child documents now inherit the encoding parameter from their parent document, i.e. the <code>encoding</code> value in <code>knit(..., encoding = ?)</code> is applied to <code>knit_child()</code>; note this assumes the parent document and the child documents use the same encoding (thanks, Henrik Nyhus)</p>
@@ -3516,10 +3516,10 @@ plot(cars)
 <h3 id="sec:minor-changes_35" class="unnumbered">MINOR CHANGES</h3>
 <ul>
 <li>
-<p>the function <code>imgur_upload()</code> uses Imgur API version 3 now; if you are using the key obtained from version 2, you need to register for your own client id: <a href="http://api.imgur.com">http://api.imgur.com</a> (<a href="https://github.com/yihui/knitr/issues/439">#439</a>)</p>
+<p>the function <code>imgur_upload()</code> uses Imgur API version 3 now; if you are using the key obtained from version 2, you need to register for your own client id: <a href="https://api.imgur.com">https://api.imgur.com</a> (<a href="https://github.com/yihui/knitr/issues/439">#439</a>)</p>
 </li>
 <li>
-<p>allow users to pass a custom environment to <code>Rcpp::sourceCpp()</code> in the <code>Rcpp</code> engine; fixes <a href="http://stackoverflow.com/q/14882486/559676">http://stackoverflow.com/q/14882486/559676</a></p>
+<p>allow users to pass a custom environment to <code>Rcpp::sourceCpp()</code> in the <code>Rcpp</code> engine; fixes <a href="https://stackoverflow.com/q/14882486/559676">https://stackoverflow.com/q/14882486/559676</a></p>
 </li>
 <li>
 <p>slight improvement of encoding support in <code>knit()</code></p>
@@ -3598,7 +3598,7 @@ plot(cars)
 <h3 id="sec:new-features_50" class="unnumbered">NEW FEATURES</h3>
 <ul>
 <li>
-<p>added a demo named <code>notebook</code> which is an R notebook based on the <strong>shiny</strong> package (<a href="https://github.com/rstudio/shiny">https://github.com/rstudio/shiny</a>); use <code>demo('notebook', package = 'knitr')</code> to see it, or visit <a href="http://glimmer.rstudio.com/yihui/knitr">http://glimmer.rstudio.com/yihui/knitr</a></p>
+<p>added a demo named <code>notebook</code> which is an R notebook based on the <strong>shiny</strong> package (<a href="https://github.com/rstudio/shiny">https://github.com/rstudio/shiny</a>); use <code>demo('notebook', package = 'knitr')</code> to see it</p>
 </li>
 <li>
 <p>for numeric inline output in LaTeX, the <code>I()</code> trick is no longer needed, e.g. <code>$x=\Sexpr{1.2e10}$</code> is safe for LaTeX now due to <code>\ensuremath{}</code> (<a href="https://github.com/yihui/knitr/issues/137">#137</a>) (thanks, Randall Pruim)</p>
@@ -3887,7 +3887,7 @@ plot(cars)
 <p>fixed <a href="https://github.com/yihui/knitr/issues/308">#308</a>: if <code>options('OutDec')</code> was set to a character other than <code>.</code>, the LaTeX code can be malformed (<a href="https://github.com/yihui/knitr/issues/308">#308</a>) (thanks, Cassio Pereira)</p>
 </li>
 <li>
-<p><code>opts_chunk$set()</code> in a child document was only working in that child document, but was expected to change chunk options globally; now it works everywhere, and will affect all chunks after this setting, no matter where <code>opts_chunk$set()</code> is (thanks, Guy Lebanon) (<a href="http://bit.ly/MexHXd">http://bit.ly/MexHXd</a>)</p>
+<p><code>opts_chunk$set()</code> in a child document was only working in that child document, but was expected to change chunk options globally; now it works everywhere, and will affect all chunks after this setting, no matter where <code>opts_chunk$set()</code> is (thanks, Guy Lebanon) (<a href="https://groups.google.com/g/knitr/c/_I5rlo9tOeA">https://groups.google.com/g/knitr/c/_I5rlo9tOeA</a>)</p>
 </li>
 <li>
 <p>fixed <a href="https://github.com/yihui/knitr/issues/332">#332</a>: calling <code>purl()</code> inside a source document when <code>knit()</code> the same document could cause clashes; now it is safe to put <code>purl()</code> inside a source document and <code>knit()</code> it</p>
@@ -3923,7 +3923,7 @@ plot(cars)
 <p>the LaTeX environment <code>kframe</code> was updated so that it can be used in other environments such as <code>center</code> or <code>tabular</code> (<a href="https://github.com/yihui/knitr/issues/283">#283</a>) (thanks, <a href="https://github.com/muelleki">@muelleki</a>)</p>
 </li>
 <li>
-<p>the OpenCPU demo is more robust to double quotes in the text (<a href="https://github.com/yihui/knitr/issues/271">#271</a>); see <a href="http://public.opencpu.org/userapps/opencpu/knitr/">http://public.opencpu.org/userapps/opencpu/knitr/</a></p>
+<p>the OpenCPU demo is more robust to double quotes in the text (<a href="https://github.com/yihui/knitr/issues/271">#271</a>)</p>
 </li>
 <li>
 <p>for Sweave output, the results will not be put inside the Schunk environment when <code>results='asis'</code></p>
@@ -4004,7 +4004,7 @@ plot(cars)
 <p>concordance works for child documents as well now (try RStudio), although it is not very precise (<a href="https://github.com/yihui/knitr/issues/225">#225</a>); note when concordance is enabled, the results from child documents will be written into the parent output instead of individual tex files; also note you have to set <code>opts_knit$set(self.contained = FALSE)</code> for concordance to work better</p>
 </li>
 <li>
-<p>added an OpenCPU app so that we can run knitr in the cloud now; see <code>system.file('opencpu', 'apps', 'index.html', package = 'knitr')</code> or <a href="http://public.opencpu.org/apps/knitr">http://public.opencpu.org/apps/knitr</a> (thanks, Jeroen Ooms)</p>
+<p>added an OpenCPU app so that we can run knitr in the cloud now; see <code>system.file('opencpu', 'apps', 'index.html', package = 'knitr')</code> (thanks, Jeroen Ooms)</p>
 </li>
 <li>
 <p>all messages, errors and warnings during evaluation are recorded in an internal object <code>knit_log</code> (use <code>knitr:::knit_log$get()</code> to get all messages) and they are printed if the package option <code>verbose</code> is <code>TRUE</code> (i.e. <code>opts_knit$get('verbose')</code>) (<a href="https://github.com/yihui/knitr/issues/224">#224</a>)</p>
@@ -4114,7 +4114,7 @@ plot(cars)
 <p>the function call <code>read_chunk()</code> will be evaluated when tangling R code via <code>purl()</code> (<a href="https://github.com/yihui/knitr/issues/175">#175</a>) (thanks, Carl Boettiger)</p>
 </li>
 <li>
-<p>the default LaTeX output will use the <strong>upquote</strong> package if it exists so that single quotes are straight in the output (thanks, Mathematical Coffee <a href="http://bit.ly/IKjluw">http://bit.ly/IKjluw</a>)</p>
+<p>the default LaTeX output will use the <strong>upquote</strong> package if it exists so that single quotes are straight in the output (thanks, Mathematical Coffee <a href="https://mathematicalcoffee.blogspot.com/2012/03/getting-straight-single-quotes-for.html">https://mathematicalcoffee.blogspot.com/2012/03/getting-straight-single-quotes-for.html</a>)</p>
 </li>
 <li>
 <p>the chunk option <code>engine</code> is back but it is used to run code from other languages instead of just ignoring the code in chunks which have <code>engine != 'R'</code>; currently this option is still in rough edges and only supports python and awk; other languages may be added in future versions, but users can also do it by themselves by <code>knit_engines$set(language = function(options) {...})</code>; see an example at <code>system.file('examples', 'knitr-lang.Rmd')</code> (<a href="https://github.com/yihui/knitr/issues/201">#201</a>)</p>
@@ -4411,7 +4411,7 @@ based on an R script)</p>
 <h3 id="sec:misc_6" class="unnumbered">MISC</h3>
 <ul>
 <li>
-<p><strong>knitr</strong> won an Honorable Mention prize (before it was formally released to CRAN) in the Applications of R in Business Contest hosted by Revolution Analytics: <a href="http://bit.ly/wP1Dii">http://bit.ly/wP1Dii</a> <a href="http://bit.ly/wDRCPV">http://bit.ly/wDRCPV</a></p>
+<p><strong>knitr</strong> won an Honorable Mention prize (before it was formally released to CRAN) in the Applications of R in Business Contest hosted by Revolution Analytics</p>
 </li>
 <li>
 <p>in this NEWS file, #n means the issue number on GitHub, e.g. <a href="https://github.com/yihui/knitr/issues/142">#142</a> is <a href="https://github.com/yihui/knitr/issues/142">https://github.com/yihui/knitr/issues/142</a></p>
@@ -4422,7 +4422,7 @@ based on an R script)</p>
 </main>
 <footer><div class="flex-col">
 <p>Developed by <a href="https://yihui.org">Yihui Xie</a></p>
-<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.31</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.1.1</p>
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/sidenotes.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/toc-highlight.min.js" defer></script>

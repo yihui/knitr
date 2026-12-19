@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="generator" content="litedown 1.0.31">
+<meta name="generator" content="litedown 1.1.1">
 <title>Create tables in LaTeX, HTML, Markdown and reStructuredText</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/default.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/article.min.css">
@@ -671,18 +671,18 @@ kable(d2, format = &quot;simple&quot;, caption = &quot;Title of the table&quot;)
 x = as.data.frame(matrix(rnorm(60, 1e6, 1e4), 10))
 kable(x, format.args = list(decimal.mark = &quot;,&quot;, big.mark = &quot;'&quot;))
 </code></pre>
-<pre><code>#&gt; |          V1|          V2|          V3|          V4|          V5|          V6|
-#&gt; |-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|
-#&gt; | 1'012'446,5| 1'014'900,8|   997'741,7|   995'433,6| 1'004'277,8|   982'289,5|
-#&gt; | 1'019'318,2| 1'014'232,9|   987'522,4|   998'167,5| 1'004'231,1|   993'958,4|
-#&gt; |   987'218,6|   989'453,3|   988'347,2|   979'350,5|   997'594,9| 1'004'024,9|
-#&gt; | 1'021'239,1|   997'429,4|   996'462,4|   991'910,3|   990'386,6| 1'002'140,8|
-#&gt; |   991'766,8| 1'002'412,1|   996'166,4| 1'015'000,0|   992'619,8|   992'797,1|
-#&gt; | 1'011'391,1| 1'010'284,1|   997'205,0| 1'001'104,1| 1'000'553,1|   993'373,6|
-#&gt; |   995'379,3|   992'294,2|   986'503,3|   997'780,7|   994'371,0|   996'144,6|
-#&gt; |   993'515,8|   988'099,7| 1'001'066,9| 1'000'702,3|   991'677,9| 1'002'575,7|
-#&gt; |   988'731,9| 1'004'969,2| 1'006'329,9| 1'011'060,9|   979'690,8|   996'878,9|
-#&gt; |   999'833,1| 1'003'727,3| 1'016'242,3| 1'003'661,5| 1'014'557,2|   994'126,5|
+<pre><code>#&gt; |        V1|          V2|          V3|          V4|          V5|          V6|
+#&gt; |---------:|-----------:|-----------:|-----------:|-----------:|-----------:|
+#&gt; | 991'889,3| 1'002'814,5|   991'285,1|   998'366,3|   997'754,7|   991'870,5|
+#&gt; | 976'252,0|   997'773,8|   986'872,8|   988'549,8|   997'696,3| 1'002'444,1|
+#&gt; | 993'594,1|   987'600,2|   998'478,5|   991'153,1| 1'005'652,3|   992'902,6|
+#&gt; | 992'646,9|   996'694,4| 1'010'586,2| 1'012'640,9| 1'014'726,9|   985'699,5|
+#&gt; | 991'283,0| 1'004'348,2| 1'001'267,9| 1'000'359,9|   993'218,4| 1'017'897,1|
+#&gt; | 987'336,3| 1'002'392,7| 1'008'085,9|   988'206,6| 1'002'943,0| 1'007'329,8|
+#&gt; | 987'912,7| 1'007'166,1| 1'017'585,4| 1'015'286,0| 1'013'017,7| 1'007'775,2|
+#&gt; | 999'317,3| 1'011'235,0| 1'001'264,8| 1'001'060,8|   996'177,8|   993'912,1|
+#&gt; | 994'694,0| 1'000'852,9| 1'002'407,4|   994'670,5|   985'249,5|   999'791,0|
+#&gt; | 979'671,4| 1'018'666,6|   999'121,5| 1'007'236,9| 1'012'320,5|   996'851,7|
 </code></pre>
 <pre><code class="language-r"># save the value
 x = kable(d2, format = &quot;html&quot;)
@@ -850,7 +850,7 @@ kable(list(d1, d2), caption = &quot;A tale of two tables&quot;)
 </main>
 <footer><div class="flex-col">
 <p>Developed by <a href="https://yihui.org">Yihui Xie</a></p>
-<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.31</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.1.1</p>
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/sidenotes.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/toc-highlight.min.js" defer></script>
