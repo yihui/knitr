@@ -20,3 +20,4 @@ BuildType: Package
 PackageInstallArgs: --with-keep.source
 PackageBuildArgs: --no-manual
 PackageCheckArgs: --as-cran
+PackageRoxygenize: rd,collate,namespace

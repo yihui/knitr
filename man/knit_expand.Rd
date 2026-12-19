@@ -33,5 +33,5 @@ if (interactive()) browseVignettes(package = "knitr")
 }
 \references{
 This function was inspired by the pyexpander and m4
-(\url{http://www.gnu.org/software/m4/}), thanks to Frank Harrell.
+(\url{https://www.gnu.org/software/m4/}), thanks to Frank Harrell.
 }

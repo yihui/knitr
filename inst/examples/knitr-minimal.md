@@ -35,8 +35,6 @@ with(mtcars, {
 })
 ```
 
-![plot of chunk graphics](http://animation.r-forge.r-project.org/ideas/figure/graphics-1.png)
-
 ## Inline code
 
 Inline R code is also supported, e.g. the value of `x` is 2, and 2 &times; &pi;

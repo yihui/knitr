@@ -1,4 +1,4 @@
-%% LyX 2.2.1 created this file.  For more info, see http://www.lyx.org/.
+%% LyX 2.2.1 created this file.  For more info, see https://www.lyx.org/.
 %% Do not edit unless you really know what you are doing.
 \documentclass{article}
 \usepackage[sc]{mathpazo}
@@ -57,8 +57,8 @@ if (before && options$fig.show!='none') par(mar=c(4,4,.1,.1),cex.lab=.95,cex.axi
 The original paradigm of literate programming was brought forward
 mainly for software development, or specifically, to mix source code
 (for computer) and documentation (for human) together. Early systems
-include \href{http://www.literateprogramming.com/web.pdf}{WEB} and
-\href{http://www.cs.tufts.edu/~nr/noweb/}{Noweb}; Sweave \citep{leisch2002}
+include \href{https://www.literateprogramming.com/web.pdf}{WEB} and
+\href{https://www.cs.tufts.edu/~nr/noweb/}{Noweb}; Sweave \citep{leisch2002}
 was derived from the latter, but it is less focused on documenting
 software, instead it is mainly used for reproducible data analysis
 and generating statistical reports. The \textbf{knitr} package \citep{R-knitr}
@@ -239,8 +239,8 @@ was set to be \texttt{TRUE} in this document; see the documentation
 of \emph{tidy.source()} in \textbf{formatR} for details.
 
 Many highlighting themes can be used in \textbf{knitr}, which are
-borrowed from the \textbf{highlight} package by \href{http://www.andre-simon.de/}{Andre Simon}\footnote{not the R package mentioned before; for a preview of these themes,
-see \url{http://www.andre-simon.de/dokuwiki/doku.php?id=theme_examples}}; it is also possible to use themes from \url{http://www.eclipsecolorthemes.org/}
+borrowed from the \textbf{highlight} package by \href{https://www.andre-simon.de/}{Andre Simon}\footnote{not the R package mentioned before; for a preview of these themes,
+see \url{https://www.andre-simon.de/dokuwiki/doku.php?id=theme_examples}}; it is also possible to use themes from \url{https://www.eclipsecolorthemes.org/}
 by providing a theme id to \textbf{knitr}\footnote{many thanks to \href{https://github.com/ramnathv}{Ramnath Vaidyanathan}
 for the work on themes}. See \texttt{?knit\_theme} for details.
 
@@ -341,7 +341,7 @@ to add \texttt{\textbackslash{}usepackage\{animate\}} in the \LaTeX{}
 preamble, because \textbf{knitr} will not add it automatically. Animations
 in the PDF output can only be viewed in Adobe Reader.
 
-As a simple demonstration, here is a \href{http://en.wikipedia.org/wiki/Mandelbrot_set}{Mandelbrot animation}
+As a simple demonstration, here is a \href{https://en.wikipedia.org/wiki/Mandelbrot_set}{Mandelbrot animation}
 taken from the \textbf{animation} package \citep{R-animation}; note
 the PNG device is used because PDF files are too large. You should
 be able to see the animation immediately with Acrobat Reader since
@@ -383,7 +383,7 @@ to make, however, is that you declare all the styles in the preamble;
 \textbf{knitr} is agnostic of \emph{local} style changes in the body
 of the document.
 
-Below is an example taken from StackOverflow\footnote{\url{http://stackoverflow.com/q/8190087/559676}};
+Below is an example taken from StackOverflow\footnote{\url{https://stackoverflow.com/q/8190087/559676}};
 we usually have to write R code like this to obtain a math expression
 $\mathrm{d}\mathbf{x}_{t}=\alpha[(\theta-\mathbf{x}_{t})\mathrm{d}t+4]\mathrm{d}B_{t}$
 in R graphics:
@@ -404,7 +404,7 @@ labs(title = sprintf('$\\mathrm{d}\\mathbf{x}_{t} = \\alpha[(\\theta - \\mathbf{
 
 The advantage of tikz graphics is the consistency of styles\footnote{Users are encouraged to read the vignette of \textbf{tikzDevice},
 which is the most beautiful vignette I have ever seen in R packages:
-\url{http://cran.r-project.org/web/packages/tikzDevice/vignettes/tikzDevice.pdf}}, and one disadvantage is that \LaTeX{} may not be able to handle
+\url{https://cran.r-project.org/web/packages/tikzDevice/vignettes/tikzDevice.pdf}}, and one disadvantage is that \LaTeX{} may not be able to handle
 too large tikz files (it can run out of memory). For example, an R
 plot with tens of thousands of graphical elements may fail to compile
 in \LaTeX{} if we use the tikz device. In such cases, we can switch
@@ -645,8 +645,8 @@ to know more possible features.
 \section{Editors}
 
 You can use any text editors to write the source documents, but some
-have built-in support for \textbf{knitr}. Both RStudio (\url{http://www.rstudio.org})
-and \LyX{} (\url{http://www.lyx.org}) have full support for \textbf{knitr},
+have built-in support for \textbf{knitr}. Both RStudio (\url{https://www.rstudio.org})
+and \LyX{} (\url{https://www.lyx.org}) have full support for \textbf{knitr},
 and you can compile the document to PDF with just one click. See \url{https://yihui.org/knitr/demo/rstudio/}
 and \url{https://yihui.org/knitr/demo/lyx/} respectively. It is also
 possible to support other editors like \href{https://yihui.org/knitr/demo/eclipse/}{Eclipse},

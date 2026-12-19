@@ -1,4 +1,4 @@
-#LyX 2.1 created this file. For more info see http://www.lyx.org/
+#LyX 2.1 created this file. For more info see https://www.lyx.org/
 \lyxformat 474
 \begin_document
 \begin_header
@@ -310,7 +310,7 @@ status collapsed
 
 \begin_layout Plain Layout
 
-http://www.andre-simon.de/
+https://www.andre-simon.de/
 \end_layout
 
 \end_inset
@@ -412,7 +412,7 @@ library(reshape)
 
 \begin_layout Plain Layout
 
-base_url = "http://www.mlsoccer.com/stats/%s/reg"
+base_url = "https://www.mlsoccer.com/stats/%s/reg"
 \end_layout
 
 \begin_layout Plain Layout

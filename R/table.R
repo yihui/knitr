@@ -290,7 +290,7 @@ kable_format = function(format = NULL) {
     stop('table format not implemented yet!')
   ) else if (isTRUE(opts_knit$get('kable.force.latex')) && is_latex_output()) {
     # force LaTeX table because Pandoc's longtable may not work well with floats
-    # http://tex.stackexchange.com/q/276699/9128
+    # https://tex.stackexchange.com/q/276699/9128
     'latex'
   } else 'pipe'
   if (is.function(format)) format = format()

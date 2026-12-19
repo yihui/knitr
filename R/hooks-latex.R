@@ -302,7 +302,7 @@ escape_percent = function(x) gsub('(?<!\\\\)%', '\\\\%', x, perl = TRUE)
   function(x, options) {
     x = gsub('\n*$', '', x)
     x = escape_latex(x, newlines = TRUE, spaces = TRUE)
-    # babel might have problems with "; see http://stackoverflow.com/q/18125539/559676
+    # babel might have problems with "; see https://stackoverflow.com/q/18125539/559676
     x = gsub('"', '"{}', x)
     sprintf('\n\n{\\ttfamily\\noindent%s%s%s}', color1, x, color2)
   }

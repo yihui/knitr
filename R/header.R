@@ -51,7 +51,7 @@ insert_header_latex = function(doc, b) {
   if (length(i) >= 1L) {
     # it is safer to add usepackage{upquote} before begin{document} than after
     # documentclass{article} because it must appear after usepackage{fontenc};
-    # see this weird problem: http://stackoverflow.com/q/12448507/559676
+    # see this weird problem: https://stackoverflow.com/q/12448507/559676
     p = '(?<!%)(\\s*)(\\\\begin\\{document\\})'
     if (!out_format('listings') && length(j <- grep(p, doc, perl = TRUE))) {
       j = j[1]

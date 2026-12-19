@@ -37,7 +37,7 @@ highlight_header = function() {
 
 # stolen from Romain's highlight package (v0.3.2)
 
-# http://www.w3schools.com/css/css_colornames.asp
+# https://www.w3schools.com/css/css_colornames.asp
 w3c.colors = c(
   aqua = '#00FFFF', black = '#000000', blue = '#0000FF', fuchsia = '#FF00FF',
   gray = '#808080', green = '#008000', lime = '#00FF00', maroon = '#800000',

@@ -1,6 +1,6 @@
 library(testit)
 
-# see http://stackoverflow.com/q/18992260/559676 for the bug
+# see https://stackoverflow.com/q/18992260/559676 for the bug
 assert('inline_exec only accept character result', {
   block = list(code = "function() 1", input = "inline `r function() 1`")
   res = xfun::try_silent(inline_exec(block, new.env()))

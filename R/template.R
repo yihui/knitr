@@ -106,7 +106,7 @@ stitch_rmd = function(..., envir = parent.frame()) stitch(
 #' @return A character vector, with the tags evaluated and replaced by their
 #'   values.
 #' @references This function was inspired by the pyexpander and m4
-#'   (<http://www.gnu.org/software/m4/>), thanks to Frank Harrell.
+#'   (<https://www.gnu.org/software/m4/>), thanks to Frank Harrell.
 #' @export
 #' @examples # see the knit_expand vignette
 #' if (interactive()) browseVignettes(package = "knitr")

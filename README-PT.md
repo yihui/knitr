@@ -68,7 +68,7 @@ minhas mãos estão atadas, por exemplo:
 - ...
 
 
-[<img src="http://i.imgur.com/yYw46aF.jpg" align="right" alt="Livro Dynamic Documents with R and knitr" />](https://www.amazon.com/dp/1498716962/)
+[<img src="https://i.imgur.com/yYw46aF.jpg" align="right" alt="Livro Dynamic Documents with R and knitr" />](https://www.amazon.com/dp/1498716962/)
 
 O pacote  **knitr** foi desenhado para dar ao usuário acesso à todas as partes do processo de lidar com um documento de programação literata, então não há
 necessidade de hackear nenhum componente do núcleo se você quiser mais liberdade.

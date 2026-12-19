@@ -1,4 +1,4 @@
-#LyX 2.1 created this file. For more info see http://www.lyx.org/
+#LyX 2.1 created this file. For more info see https://www.lyx.org/
 \lyxformat 474
 \begin_document
 \begin_header
@@ -176,7 +176,7 @@ The original paradigm of literate programming was brought forward mainly
 \begin_inset CommandInset href
 LatexCommand href
 name "WEB"
-target "http://www.literateprogramming.com/web.pdf"
+target "https://www.literateprogramming.com/web.pdf"
 
 \end_inset
 
@@ -184,7 +184,7 @@ target "http://www.literateprogramming.com/web.pdf"
 \begin_inset CommandInset href
 LatexCommand href
 name "Noweb"
-target "http://www.cs.tufts.edu/~nr/noweb/"
+target "https://www.cs.tufts.edu/~nr/noweb/"
 
 \end_inset
 
@@ -1003,7 +1003,7 @@ highlight
 \begin_inset CommandInset href
 LatexCommand href
 name "Andre Simon"
-target "http://www.andre-simon.de/"
+target "https://www.andre-simon.de/"
 
 \end_inset
 
@@ -1018,7 +1018,7 @@ status collapsed
 
 \begin_layout Plain Layout
 
-http://www.andre-simon.de/dokuwiki/doku.php?id=theme_examples
+https://www.andre-simon.de/dokuwiki/doku.php?id=theme_examples
 \end_layout
 
 \end_inset
@@ -1034,7 +1034,7 @@ status collapsed
 
 \begin_layout Plain Layout
 
-http://www.eclipsecolorthemes.org/
+https://www.eclipsecolorthemes.org/
 \end_layout
 
 \end_inset
@@ -1459,7 +1459,7 @@ As a simple demonstration, here is a
 \begin_inset CommandInset href
 LatexCommand href
 name "Mandelbrot animation"
-target "http://en.wikipedia.org/wiki/Mandelbrot_set"
+target "https://en.wikipedia.org/wiki/Mandelbrot_set"
 
 \end_inset
 
@@ -1669,7 +1669,7 @@ status collapsed
 
 \begin_layout Plain Layout
 
-http://stackoverflow.com/q/8190087/559676
+https://stackoverflow.com/q/8190087/559676
 \end_layout
 
 \end_inset
@@ -1809,7 +1809,7 @@ status collapsed
 
 \begin_layout Plain Layout
 
-http://cran.r-project.org/web/packages/tikzDevice/vignettes/tikzDevice.pdf
+https://cran.r-project.org/web/packages/tikzDevice/vignettes/tikzDevice.pdf
 \end_layout
 
 \end_inset
@@ -2743,7 +2743,7 @@ status collapsed
 
 \begin_layout Plain Layout
 
-http://www.rstudio.org
+https://www.rstudio.org
 \end_layout
 
 \end_inset
@@ -2754,7 +2754,7 @@ status collapsed
 
 \begin_layout Plain Layout
 
-http://www.lyx.org
+https://www.lyx.org
 \end_layout
 
 \end_inset

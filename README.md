@@ -74,7 +74,7 @@ For example:
 - ...
 
 
-[<img src="http://i.imgur.com/yYw46aF.jpg" align="right" alt="The book Dynamic Documents with R and knitr" />](https://www.amazon.com/dp/1498716962/)
+[<img src="https://i.imgur.com/yYw46aF.jpg" align="right" alt="The book Dynamic Documents with R and knitr" />](https://www.amazon.com/dp/1498716962/)
 
 The package **knitr** was designed to give the user access to every part of
 the process of dealing with a literate programming document, so there is no

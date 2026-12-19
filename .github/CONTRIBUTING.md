@@ -13,7 +13,7 @@ add your name to the `Authors@R` field as a contributor (`ctb`) in the R package
 ## Testing
 
 To make sure you did not break anything, you need to run tests, which are
-done through the [**testit**](http://cran.rstudio.com/package=testit)
+done through the [**testit**](https://github.com/yihui/testit)
 package. If you added any features, add your own tests in `tests/testit/`.
 
 ## roxygen2 documentation

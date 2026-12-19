@@ -9,7 +9,7 @@ Authors@R: c(
     person("Alastair", "Andrew", role = "ctb"),
     person("Alex", "Zvoleff", role = "ctb"),
     person("Amar", "Al-Zubaidi", role = "ctb"),
-    person("Andre", "Simon", role = "ctb", comment = "the CSS files under inst/themes/ were derived from the Highlight package http://www.andre-simon.de"),
+    person("Andre", "Simon", role = "ctb", comment = "the CSS files under inst/themes/ were derived from the Highlight package https://gitlab.com/saalen/highlight"),
     person("Aron", "Atkins", role = "ctb"),
     person("Aaron", "Wolen", role = "ctb"),
     person("Ashley", "Manton", role = "ctb"),
@@ -163,7 +163,7 @@ URL: https://yihui.org/knitr/
 BugReports: https://github.com/yihui/knitr/issues
 Encoding: UTF-8
 VignetteBuilder: litedown, knitr
-SystemRequirements: Package vignettes based on R Markdown v2 or reStructuredText require Pandoc (http://pandoc.org).
+SystemRequirements: Package vignettes based on R Markdown v2 or reStructuredText require Pandoc (https://pandoc.org).
     The function rst2pdf() requires rst2pdf (https://github.com/rst2pdf/rst2pdf).
 Collate:
     'block.R'
@@ -205,5 +205,5 @@ Collate:
     'utils-upload.R'
     'utils-vignettes.R'
     'zzz.R'
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Roxygen: list(markdown = TRUE)

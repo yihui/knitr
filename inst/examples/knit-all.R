@@ -26,7 +26,7 @@ test_cmd = function(cmd) {
 for (i in list.files(pattern = '\\.Rmd')) {
   message(i)
   cmd = if (i == 'knitr-minimal.Rmd') {
-    sprintf("Rscript -e 'library(knitr);opts_knit$set(base.url=\"http://animation.r-forge.r-project.org/ideas/\");knit(\"%s\")'", i)
+    sprintf("Rscript -e 'library(knitr);knit(\"%s\")'", i)
   } else knit_cmd(i)
   test_cmd(cmd)
   flush.console()

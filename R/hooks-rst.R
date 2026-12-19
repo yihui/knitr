@@ -8,8 +8,8 @@ hook_plot_rst = function(x, options) {
   cap = .img.cap(options)
   alt = .img.cap(options, alt = TRUE)
   # TODO: add all options for figure
-  # See http://docutils.sourceforge.net/docs/ref/rst/directives.html#image
-  # http://docutils.sourceforge.net/docs/ref/rst/directives.html#figure
+  # See https://docutils.sourceforge.io/docs/ref/rst/directives.html#image
+  # https://docutils.sourceforge.io/docs/ref/rst/directives.html#figure
   make_directive(
     'figure',
     paste0(opts_knit$get('base.url'), .upload.url(x)),

@@ -72,7 +72,7 @@ knit_rd = function(pkg, links = tools::findHTMLlinks(), frame = TRUE) {
   txt = read_utf8(file.path(find.package(pkg), 'html', '00Index.html'))
   unlink('00Index.html')
   # fix image links
-  write_utf8(gsub('../../../doc/html/', 'http://stat.ethz.ch/R-manual/R-devel/doc/html/',
+  write_utf8(gsub('../../../doc/html/', 'https://stat.ethz.ch/R-manual/R-devel/doc/html/',
                   txt, fixed = TRUE), '00Index.html')
   if (!frame) {
     unlink(c('00frame_toc.html', 'index.html'))
@@ -81,7 +81,7 @@ knit_rd = function(pkg, links = tools::findHTMLlinks(), frame = TRUE) {
     return(invisible())
   }
   write_utf8(sprintf(
-'<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">
+'<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "https://www.w3.org/TR/html4/frameset.dtd">
 <html>
 <head><title>Documentation of the %s package</title></head>
 <frameset cols="15%%,*">

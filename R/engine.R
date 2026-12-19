@@ -300,9 +300,6 @@ cache_eng_python = function(options) {
   fun(options)
 }
 
-## Java
-#  e.g. see http://cran.rstudio.com/package=jvmr
-
 ## Rcpp
 eng_Rcpp = function(options) {
   sourceCpp = getFromNamespace('sourceCpp', 'Rcpp')
