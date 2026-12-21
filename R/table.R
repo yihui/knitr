@@ -485,8 +485,8 @@ kable_html = function(
       if (escape) cn = html_escape(cn)
       # column headers get scope="col"; the corner cell above the row names (if
       # any) is not a header for either dimension, so it gets no scope
-      # TODO: drop this compatibility exception when arsenal updates its test
-      if (xfun::check_old_package('arsenal', '3.7.4')) scope = character(length(cn)) else
+      # TODO: drop this compatibility exception when revdeps update their tests
+      if (xfun::check_old_package(c('arsenal', 'crmPack'), c('3.7.4', '2.3.0'))) scope = character(length(cn)) else
       scope = rep(' scope="col"', length(cn))
       if (has_rn) scope[1L] = ''
       c(' <thead>', '  <tr>', sprintf('   <th%s%s> %s </th>', scope, align, cn), '  </tr>', ' </thead>')
