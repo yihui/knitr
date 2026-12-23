@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="generator" content="litedown 1.1.1">
 <title>Create tables in LaTeX, HTML, Markdown and reStructuredText</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/default.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/article.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/copy-button.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/heading-anchor.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/pages.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/site.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/prism-xcode.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/css/prism-xcode.min.css">
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">knitr</a> <small class="version">v1.52.6</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">knitr</a> <small class="version">v1.53</small>
 <a href="../articles.html">Articles</a>
 <a href="../manual.html">Manual</a>
 <a href="../news.html">News</a>
@@ -673,16 +673,16 @@ kable(x, format.args = list(decimal.mark = &quot;,&quot;, big.mark = &quot;'&quo
 </code></pre>
 <pre><code>#&gt; |          V1|          V2|          V3|          V4|          V5|          V6|
 #&gt; |-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|
-#&gt; | 1'002'754,0|   985'238,6|   999'511,7|   994'028,3| 1'012'049,5| 1'016'586,7|
-#&gt; | 1'007'627,8|   999'830,8| 1'004'801,2|   984'621,7| 1'001'718,2|   985'381,8|
-#&gt; | 1'004'469,7| 1'027'100,7|   984'353,2| 1'008'587,2| 1'013'475,8|   995'944,1|
-#&gt; | 1'000'834,0| 1'007'927,2| 1'001'638,9|   982'154,3|   999'382,1|   984'085,0|
-#&gt; |   990'093,4| 1'001'997,1|   995'477,0|   994'898,7|   996'899,6|   998'995,5|
-#&gt; | 1'009'191,4| 1'011'313,4|   989'146,2| 1'007'241,5|   980'881,1|   980'462,0|
-#&gt; | 1'000'656,3| 1'002'864,5|   998'820,4| 1'000'578,0| 1'005'161,8|   996'142,3|
-#&gt; |   997'719,5| 1'007'405,5| 1'002'155,9| 1'002'161,5|   992'158,1|   996'793,6|
-#&gt; | 1'000'868,0| 1'019'351,4| 1'005'984,6| 1'001'143,7|   988'911,3|   981'211,8|
-#&gt; |   973'499,8| 1'015'555,3| 1'003'072,4| 1'003'903,3| 1'007'611,5|   982'106,0|
+#&gt; | 1'001'862,7|   994'511,6| 1'002'079,8| 1'003'720,9|   997'230,4| 1'008'372,4|
+#&gt; |   990'065,3| 1'011'493,6|   994'765,9| 1'003'345,0| 1'002'664,0|   997'687,6|
+#&gt; |   990'734,5|   999'198,3| 1'004'176,8| 1'012'223,5| 1'004'512,8| 1'008'287,8|
+#&gt; | 1'007'004,8| 1'015'102,0|   999'532,4|   987'437,5|   994'746,0| 1'000'061,4|
+#&gt; | 1'006'354,2| 1'015'468,2| 1'013'297,4|   992'792,0|   986'691,5|   996'071,1|
+#&gt; | 1'007'166,3| 1'013'639,1| 1'002'750,6|   994'989,2|   991'231,7|   993'798,3|
+#&gt; |   999'548,3|   991'682,1|   997'218,8| 1'004'625,1| 1'006'658,2| 1'007'444,5|
+#&gt; | 1'007'321,1| 1'006'986,5| 1'006'210,4| 1'002'948,3| 1'000'083,8|   989'648,7|
+#&gt; | 1'001'026,1| 1'008'268,7|   998'497,3|   992'670,8| 1'003'410,9| 1'014'150,6|
+#&gt; | 1'007'280,8| 1'019'050,5| 1'006'100,7| 1'008'087,3|   990'469,3| 1'017'011,0|
 </code></pre>
 <pre><code class="language-r"># save the value
 x = kable(d2, format = &quot;html&quot;)
@@ -844,7 +844,7 @@ kable(list(d1, d2), caption = &quot;A tale of two tables&quot;)
 #&gt; |Hornet Sportabout | 18.7|   8|  360| 175| 3.15| 3.440| 17.02|  0|  0|    3|    2|
 #&gt; |Valiant           | 18.1|   6|  225| 105| 2.76| 3.460| 20.22|  1|  0|    3|    1|
 </code></pre>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/manual.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/css/manual.min.css">
 
 </article>
 </main>
@@ -852,13 +852,13 @@ kable(list(d1, d2), caption = &quot;A tale of two tables&quot;)
 <p>Developed by <a href="https://yihui.org">Yihui Xie</a></p>
 <p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.1.1</p>
 </div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/sidenotes.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/toc-highlight.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/copy-button.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/heading-anchor.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/pages.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/nav-highlight.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/prism-lite.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/link-functions.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.3/js/link-functions.min.js" defer></script>
 </body>
 </html>
