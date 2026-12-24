@@ -1,64 +1,83 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-"https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>R Notebook: A knitr app on OpenCPU</title>
-  <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
-  <!-- Styles for R syntax highlighter -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.3/styles/github.min.css">
-  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet">
-  <style type="text/css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils/css/default.min.css">
+  <style>
     textarea {
-      font-size: 12px;
+      display: block;
+      width: 100%;
+      min-height: 16em;
+      margin: 1em 0;
+      padding: .75em;
+      font-size: 14px;
       font-family: 'DejaVu Sans Mono', 'Droid Sans Mono', 'Lucida Console', Consolas, Monaco, monospace;
-      width: 99%;
+    }
+    button {
+      padding: .5em 1em;
+    }
+    button:disabled {
+      cursor: wait;
+    }
+    #result {
+      margin-top: 1em;
     }
   </style>
-<!-- R syntax highlighter -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.3/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.3/languages/r.min.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
-
 </head>
 <body>
-<div class="container">
-<form action="https://public.opencpu.org/ocpu/library/base/R/identity/json" method="POST" id="knitForm">
-<textarea name="x" class="form-control" rows=10></textarea>
-<div><button type="button" class="btn btn-primary" id="knit"><span class="glyphicon glyphicon-play"></span> Convert</button></div>
-<!-- the knitting result will be rendered inside this div -->
-<div id="result"></div>
-</form>
-</div>
+<main>
+  <h1>R Notebook</h1>
+  <form action="https://cloud.opencpu.org/ocpu/library/knitr/R/knit/json" method="POST" id="knitForm">
+    <label for="notebook">Markdown with R chunks</label>
+    <textarea name="text" id="notebook" rows="12">Start typing here...
+
+```{r}
+# write R code here
+rnorm(10)
+```
+
+The value of pi is `r pi`.</textarea>
+    <button type="submit" id="knit">Convert</button>
+  </form>
+  <!-- The knitting result will be rendered inside this div. -->
+  <pre><code id="result"></code></pre>
+</main>
 <script>
-$('textarea[name="x"]').val('Start typing here...\n\n```{r test, fig.width=4, fig.height=4}\n# write R code here\npar(mar = c(4, 4, .1, .1))\nsmoothScatter(rnorm(500), rnorm(500))\n```\n\nThe value of pi is `r pi`.');
+  const form = document.querySelector('#knitForm');
+  const notebook = document.querySelector('#notebook');
+  const button = document.querySelector('#knit');
+  const result = document.querySelector('#result');
 
-$('#knit').click(function() {
-  $(this).attr('class', 'btn disabled');
-  $('#knitForm').submit();
-});
-/* attach a submit handler to the form */
-$('#knitForm').submit(function(event) {
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    button.disabled = true;
+    result.replaceChildren();
 
-  /* stop form from submitting normally */
-  event.preventDefault();
-
-  /* get some values from elements on the page: */
-  var $form = $( this ),
-      term = $form.find('textarea[name="x"]').val().replace(/\\/g, '\\\\').replace(/"/g, '\\"'),
-      url = $form.attr('action'),
-      rcode = 'library(knitr)\n' +
-              'knit2html(text = "' + term + '", template = FALSE)';
-  /* Send the data using post and put the results in a div */
-  $.post(url, { x: rcode },
-    function( data ) {
-        $("#result").html(data[0]);
-        $('pre code').each(function(i, e) {hljs.highlightBlock(e)});
-    })
-    .complete(function() {$('#knit').attr('class', 'btn btn-primary');})
-    .error(function() { alert("An error occurred!"); });
-});
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          text: notebook.value,
+          quiet: true
+        })
+      });
+      if (!response.ok) {
+        throw new Error(`OpenCPU returned HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      result.textContent = Array.isArray(data) ? data.join('') : data;
+    } catch (error) {
+      result.textContent = `An error occurred: ${error.message}`;
+    } finally {
+      button.disabled = false;
+    }
+  });
 </script>
-
 </body>
 </html>
