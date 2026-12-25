@@ -54,6 +54,14 @@ assert('split_sql() splits statements on top-level semicolons (#2093)', {
   # empty statements are dropped
   (split_sql('SELECT 1;;; SELECT 2;') %==% c('SELECT 1', 'SELECT 2'))
   (split_sql('   \n  ') %==% character(0))
+  # a comment after the last semicolon is kept with the previous statement
+  (split_sql('SELECT 1; -- done\n/* bye */') %==% 'SELECT 1 -- done\n/* bye */')
+  (split_sql('SELECT 1; /* a */ SELECT 2 /* b */') %==%
+     c('SELECT 1', '/* a */ SELECT 2 /* b */'))
+  (split_sql(c('SELECT 1;', strrep('-', 80), 'SELECT 2')) %==%
+     c('SELECT 1', paste0(strrep('-', 80), '\nSELECT 2')))
+  (split_sql('SELECT 1; /*!40101 SET x = 1 */') %==%
+     c('SELECT 1', '/*!40101 SET x = 1 */'))
   # multi-line input from a vector is joined first
   (split_sql(c('SELECT 1 AS A;', "SELECT 2 AS A, 'B' AS B")) %==%
      c('SELECT 1 AS A', "SELECT 2 AS A, 'B' AS B"))
@@ -88,6 +96,12 @@ if (all(vapply(c('DBI', 'RSQLite'), loadable, logical(1)))) {
     (grepl('SELECT 1 AS A', out) && grepl("SELECT 2 AS A, 'B' AS B", out))
     # both results are rendered (the second statement is not dropped)
     (grepl('\\|[ ]*1\\|', out) && grepl('\\|B[ ]*\\|', out))
+  })
+
+  assert('sql.interlaced echoes a trailing comment and does not run it', {
+    out = run_sql(c('SELECT 1 AS A;', 'SELECT 2 AS B; -- done'),
+                  sql.interlaced = TRUE)
+    (grepl('SELECT 2 AS B -- done\n', out))
   })
 
   assert('sql.interlaced stops at the first failing statement when error = TRUE', {
