@@ -1,5 +1,8 @@
 # CHANGES IN knitr VERSION 1.54
 
+## BUG FIXES
+
+- A `sql` chunk with `sql.interlaced = TRUE` no longer runs a comment after the last semicolon as a statement of its own, which raised a database error. The comment is now echoed with the last statement (thanks, @M-Colley, #2536).
 
 # CHANGES IN knitr VERSION 1.53
 
