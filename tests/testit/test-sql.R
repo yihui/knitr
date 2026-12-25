@@ -9,6 +9,7 @@ assert('validation of sql queries works', {
   (!is_sql_update_query(c('-- Some SQL', 'SELECT 1')))
   (!is_sql_update_query(c('/* ', '   Some SQL', '*/', 'SELECT 1')))
   (!is_sql_update_query(c('   /* ', '      Some SQL', '   */', 'SELECT 1')))
+  (!is_sql_update_query(c('-- Some SQL', 'SELECT 1 AS', 'created_at')))
 
   (is_sql_update_query('UPDATE foo SET a=1'))
   (is_sql_update_query(' UPDATE foo SET a=1'))
@@ -18,6 +19,9 @@ assert('validation of sql queries works', {
   (is_sql_update_query('INSERT INTO foo values(1)'))
 
   (is_sql_update_query(c('-- SELECT 1', 'INSERT INTO foo values(1)')))
+  (is_sql_update_query(c('-- a comment', 'UPDATE foo SET a=1', 'WHERE b=2')))
+  (is_sql_update_query(c('# a comment', 'UPDATE foo SET a=1', 'WHERE b=2')))
+  (is_sql_update_query(c('/* a */', 'INSERT INTO foo values(1) /* b */')))
 
   (is_sql_update_query(c('/*SELECT 1*/', '   INSERT INTO foo values(1)')))
 
