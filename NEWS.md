@@ -1,5 +1,8 @@
 # CHANGES IN knitr VERSION 1.54
 
+## BUG FIXES
+
+- The `sql` engine now passes the chunk option `params` to the database for printed results and for statements such as `INSERT`. Previously, it was only used with `output.var` or `max.print = -1`, and `?` placeholders stopped with an error. When `sql.interlaced = TRUE`, `params` is passed to each statement that contains a placeholder (thanks, @M-Colley, #2535).
 
 # CHANGES IN knitr VERSION 1.53
 
