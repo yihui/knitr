@@ -65,6 +65,14 @@ assert('split_sql() splits statements on top-level semicolons (#2093)', {
   # quoted identifiers ("..." and `...`) are also protected
   (split_sql('SELECT "a;b" FROM t; SELECT 2') %==% c('SELECT "a;b" FROM t', 'SELECT 2'))
   (split_sql('SELECT `a;b` FROM t; SELECT 2') %==% c('SELECT `a;b` FROM t', 'SELECT 2'))
+  # dollar-quoted strings are protected, with and without a tag
+  (split_sql('SELECT $$a;b$$; SELECT 2') %==% c('SELECT $$a;b$$', 'SELECT 2'))
+  (split_sql('SELECT $f$a;$$b$f$; SELECT 2') %==%
+     c('SELECT $f$a;$$b$f$', 'SELECT 2'))
+  # $ in a placeholder or an identifier does not start a quote
+  (split_sql('SELECT $1, a$$b; SELECT $1, a$$b') %==%
+     rep('SELECT $1, a$$b', 2))
+  (split_sql('SELECT $a,$b; SELECT $a,$b') %==% rep('SELECT $a,$b', 2))
 
   # semicolons inside comments are ignored (-- , # , and /* */)
   (split_sql('SELECT 1 -- foo; bar\n; SELECT 2') %==% c('SELECT 1 -- foo; bar', 'SELECT 2'))
