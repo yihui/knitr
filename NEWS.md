@@ -1,5 +1,9 @@
 # CHANGES IN knitr VERSION 1.54
 
+## BUG FIXES
+
+- **knitr** now reruns a lazily cached chunk if the `.RData` file containing
+  its output is missing (thanks, @leogama, #2170).
 
 # CHANGES IN knitr VERSION 1.53
 
