@@ -24,6 +24,20 @@ assert('cache.lazy = TRUE/FALSE works', {
   (knit_lazy(FALSE))
 })
 
+assert('a missing .RData file invalidates a lazy cache', {
+  path = paste0(tempfile(), '/')
+  txt = c(
+    '```{r, cache=TRUE, cache.lazy=TRUE, cache.path=path}',
+    'x = value', 'x', '```'
+  )
+  render = function(value) knit(text = txt, quiet = TRUE)
+  render('first')
+  file.remove(list.files(path, '[.]RData$', full.names = TRUE))
+  out = render('second')
+  (grepl('second', out))
+  (render('third') %==% out)
+})
+
 # process_cache() customizes how objects are cached; by default it leaves the
 # object unchanged in both directions
 assert('process_cache() defaults to identity', {
