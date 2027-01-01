@@ -664,7 +664,12 @@ split_sql = function(code) {
     buf = c(buf, ch); i = i + 1L
   }
   stmts = c(stmts, paste0(buf, collapse = ''))
-  stmts = trimws(stmts)
+  # a comment is not a statement: append it to the previous statement, unless it
+  # contains code for MySQL (/*! ... */) or MariaDB (/*M! ... */)
+  blank = '^(\\s+|(--|#)[^\n]*|(?s:/\\*(?!M?!).*?\\*/))*+$'
+  i = cumsum(!grepl(blank, stmts, perl = TRUE))
+  stmts = vapply(split(stmts, pmax(i, 1L)), paste, '', collapse = '')
+  stmts = trimws(unname(stmts))
   stmts[stmts != '']
 }
 
