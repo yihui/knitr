@@ -1,5 +1,8 @@
 # CHANGES IN knitr VERSION 1.54
 
+## BUG FIXES
+
+- The `sql` engine now checks the first keyword after the leading comments to tell statements (e.g., `UPDATE`) from queries. Previously, it only checked the last line of a chunk that starts with a `--` comment. The result of a `SELECT` query was missing if this line started with a name such as `created_at`, and a multi-line `UPDATE` was run as a query (thanks, @M-Colley, #2534).
 
 # CHANGES IN knitr VERSION 1.53
 

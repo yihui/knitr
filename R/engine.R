@@ -671,10 +671,8 @@ split_sql = function(code) {
 # perform basic sql parsing to determine if a sql query is an update query
 is_sql_update_query = function(query) {
   query = one_string(query)
-  # remove line comments
-  query = gsub('^\\s*--.*\n', '', query)
-  # remove multi-line comments
-  if (grepl('^\\s*\\/\\*.*', query)) query = gsub('.*\\*\\/', '', query)
+  # remove leading line and block comments
+  query = sub('^(\\s+|(--|#)[^\n]*|(?s:/\\*.*?\\*/))+', '', query, perl = TRUE)
   keywords = c(
     # DDL
     'CREATE', 'ALTER', 'DROP', 'GRANT', 'DENY', 'REVOKE', 'ANALYZE', 'AUDIT',
