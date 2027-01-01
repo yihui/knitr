@@ -1,5 +1,8 @@
 # CHANGES IN knitr VERSION 1.54
 
+## BUG FIXES
+
+- A `sql` chunk with `sql.interlaced = TRUE` no longer splits dollar-quoted strings (e.g., the body of a PostgreSQL function) at their semicolons (thanks, @M-Colley, #2537).
 
 # CHANGES IN knitr VERSION 1.53
 

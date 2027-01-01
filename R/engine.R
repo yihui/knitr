@@ -622,8 +622,9 @@ eng_js = eng_html_asset('<script>', '</script>')
 eng_css = eng_html_asset('<style type="text/css">', '</style>')
 
 # split a string of SQL code into individual statements on top-level semicolons,
-# ignoring semicolons inside string literals ('...'), quoted identifiers ("..."
-# and `...`), line comments (-- ... and # ...), and block comments (/* ... */).
+# ignoring semicolons inside string literals ('...' and $$...$$), quoted
+# identifiers ("..." and `...`), line comments (-- ... and # ...), and block
+# comments (/* ... */).
 # a pure-R alternative to external parsers (e.g. sqlparse); it does not validate
 # the SQL, only tokenizes enough to find statement boundaries. returns a
 # character vector of statements with surrounding whitespace trimmed and empty
@@ -643,6 +644,15 @@ split_sql = function(code) {
       if (ch == "'") { state = 'sq' }
       else if (ch == '"') { state = 'dq' }
       else if (ch == '`') { state = 'bt' }
+      else if (ch == '$' && !grepl('[[:alnum:]_$]', substr(x, i - 1, i - 1))) {
+        # $$...$$ or $tag$...$tag$ in PostgreSQL, but not $1 or a$$b
+        quoted = '(?s)^([$]([a-zA-Z_]\\w*)?[$]).*?\\1'
+        m = regexpr(quoted, substr(x, i, n), perl = TRUE)
+        if (m > 0) {
+          j = i + attr(m, 'match.length') - 1L
+          buf = c(buf, chars[i:(j - 1L)]); i = j
+        }
+      }
       else if (ch == '-' && peek(1) == '-') { state = 'line'; buf = c(buf, ch); i = i + 1L; ch = peek(0) }
       else if (ch == '#') { state = 'line' }
       else if (ch == '/' && peek(1) == '*') { state = 'block'; buf = c(buf, ch); i = i + 1L; ch = peek(0) }
