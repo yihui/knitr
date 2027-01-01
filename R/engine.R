@@ -712,6 +712,8 @@ eng_sql = function(options) {
 
   # Interpolate a sql query based on the variables in an environment
   interpolate_from_env = function(conn, sql, env = knit_global(), inherits = TRUE) {
+    # if params option is provided, parameters are not interpolated
+    if (length(params)) return(sql)
     names = unique(varnames_from_sql(conn, sql))
     # nothing to interpolate: return the query as-is (sqlInterpolate() would also
     # re-lex the SQL and could choke on constructs like dollar-quoted strings)
@@ -772,27 +774,27 @@ eng_sql = function(options) {
   # run a single (already interpolated) query and return the result data, or the
   # captured error object when the chunk option error = TRUE
   run_query = function(query, is_statement) {
+    args = c(list(conn, query), extra_args)
+    # bind params only if the query has placeholders (?, $1, :x, @x, ..., but
+    # not a::int), because some statements of an interlaced chunk may have none
+    placeholder = '[?]|(^|[^$:@[:alnum:]])[$:@][[:alnum:]_]'
+    if (length(params) && grepl(placeholder, query)) args$params = params
     tryCatch({
       if (!is.null(result_fun)) {
         # delegate to the user function; it decides whether/how to execute
         result_fun(conn, query)
       } else if (is_statement) {
         # dbExecute() returns the number of rows affected by the statement
-        do.call(DBI::dbExecute, c(list(conn, query), extra_args))
+        do.call(DBI::dbExecute, args)
       } else if (is.null(varname) && max.print > 0) {
         # execute query -- when we are printing with an enforced max.print we
         # use dbFetch so as to only pull down the required number of records
-        res = do.call(DBI::dbSendQuery, c(list(conn, query), extra_args))
+        res = do.call(DBI::dbSendQuery, args)
         d = DBI::dbFetch(res, n = max.print)
         DBI::dbClearResult(res)
         d
       } else {
-        if (length(params) == 0) {
-          do.call(DBI::dbGetQuery, c(list(conn, query), extra_args))
-        } else {
-          # If params option is provided, parameters are not interpolated
-          do.call(DBI::dbGetQuery, c(list(conn, sql, params = params), extra_args))
-        }
+        do.call(DBI::dbGetQuery, args)
       }
     }, error = function(e) {
       if (!options$error) stop(e)

@@ -103,6 +103,21 @@ if (all(vapply(c('DBI', 'RSQLite'), loadable, logical(1)))) {
     (a %==% b)
   })
 
+  assert('the params chunk option binds parameters', {
+    DBI::dbExecute(con, 'CREATE TABLE p (a INTEGER)')
+    # a statement, with a positional placeholder
+    invisible(run_sql('INSERT INTO p VALUES (?), (?)', params = list(1L, 5L)))
+    (DBI::dbGetQuery(con, 'SELECT a FROM p')$a %==% c(1L, 5L))
+    # a printed query, with a named placeholder
+    out = run_sql('SELECT a AS big FROM p WHERE a > :x', params = list(x = 3))
+    (grepl('\\|[ ]*5\\|', out))
+    (!grepl('\\|[ ]*1\\|', out))
+    # interlaced statements, one of them without a placeholder
+    out = run_sql("INSERT INTO p VALUES (:x); SELECT a, '12:30' AS b FROM p",
+                  params = list(x = 9L), sql.interlaced = TRUE)
+    (grepl('\\|[ ]*9\\|12:30', out))
+  })
+
   assert('output.var captures a list of results in sql.interlaced mode (#2093)', {
     invisible(run_sql(c('SELECT 1 AS A;', 'SELECT 2 AS B'),
                       sql.interlaced = TRUE, output.var = 'res_list'))
